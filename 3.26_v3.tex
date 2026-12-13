@@ -1,0 +1,910 @@
+\documentclass[a4paper,reqno,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xurl,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\N}{N}
+\allowdisplaybreaks[2]
+
+\title[Uniform polynomial bounds for Hilbert irreducibility]
+{Uniform polynomial bounds for Hilbert irreducibility under GRH}
+\date{}
+
+
+\author[Q.~Tang]{Quanyu Tang}
+\address{School of Mathematical Sciences, University of Science and Technology of China, Hefei 230026, P. R. China}
+\email{tangquanyu827@gmail.com}
+
+\author[L.~Wu]{Lei Wu}
+\address{School of Mathematics, Sichuan University, Chengdu 610064, P. R. China}
+\email{leiwu0829@163.com}
+
+\author[S.~Xu]{Shenhao Xu}
+\address{Technical College for the Deaf, Tianjin University of Technology, Tianjin, P. R. China}
+\email{shenhaoxu7172@stud.tjut.edu.cn}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Hilbert's irreducibility theorem \cite{Hilbert} asserts, in one of its
+classical forms, that if $P\in\Q[X,Y]$ is irreducible in $\Q(X)[Y]$ and
+has positive degree in $Y$, then there are infinitely many positive
+integers $t$ for which $P(t,Y)$ remains irreducible over $\Q$. The theorem
+is fundamental to the inverse Galois problem, but its qualitative
+statement gives no indication of how large the first such integer may
+be. Quantitative versions were developed by Fried \cite{Fried} and
+Cohen \cite{Cohen}, among others. Schinzel and Zannier \cite{SZ} studied
+explicit bounds for the least integral specialization and discussed
+earlier bounds of Cohen and D\`ebes; see also \cite{Debes96}. Under GRH, Cohen \cite[Theorem~2.5(iii)]{Cohen} had already
+obtained a bound of order $(\log(2H))^4$ for the least admissible
+specialization of a single polynomial of fixed degree, where
+$H$ is the coefficient height; see also \cite[p.~294]{SZ}.
+The issue addressed here is the simultaneous polynomial
+dependence on the degree and the logarithmic height.
+
+For a nonzero integral polynomial $P$, let $H(P)$ denote the maximum
+of the absolute values of its coefficients, and let $\deg P$ denote
+its total degree. Waldschmidt raised the question of polynomial
+dependence on the degree and height in his survey of open Diophantine
+problems \cite[Question 3.26, p.~279]{Waldschmidt} (Conjecture~3.26 in
+the arXiv version). Following the formulation of D\`ebes and Walkowiak
+\cite[\S2.1]{DW}, we consider the logarithmic height version, with the
+additional requirement that specialization preserve the degree in $Y$.
+
+\begin{problem}\label{prob:waldschmidt}
+Do there exist absolute constants $C,A>0$ such that every
+$P\in\Z[X,Y]$ of positive $Y$-degree, irreducible in $\Q(X)[Y]$,
+admits a positive integer
+\[
+ t\le C\bigl(2+\deg P+\log(2H(P))\bigr)^A
+\]
+for which $P(t,Y)$ is irreducible over $\Q$ and
+$\deg P(t,Y)=\deg_Y P$?
+\end{problem}
+
+Walkowiak \cite{Walkowiak} obtained bounds polynomial in the degree
+in the parameter and in the logarithmic height, but exponential in
+the degree in the remaining variable. D\`ebes and Walkowiak \cite{DW}
+related the degree dependence to the subgroup structure of the
+Galois group and established polynomial bounds for several classes
+of polynomials. Further effective results based on reduction and
+specialization were obtained by D\`ebes \cite{Debes16}. More recently,
+Paredes and Sasyk \cite[Theorem~1.1]{PS} established bounds over global
+fields with the optimal square-root dependence on the size of the
+specialization parameter in the general one-parameter case. Their Theorems~1.3 and~1.5
+also address preservation of Galois groups. Cluckers, D\`ebes, Hendel,
+Nguyen and Vermeulen \cite[Theorem 1.10]{CDHNV} developed higher-dimensional
+quantitative forms; in the bivariate case, their displayed bound has
+exponential dependence on the total degree. These results do not, in
+full generality, give the absolute polynomial dependence in
+Problem~\ref{prob:waldschmidt}.
+
+We work under the generalized Riemann hypothesis for Dedekind zeta
+functions, abbreviated GRH: for every number field $K$, all zeros
+of $\zeta_K(s)$ in $0<\Re(s)<1$ have real part $1/2$.
+A recent preprint \cite{OAI} announces a proof of this hypothesis;
+we nevertheless state GRH as an explicit assumption in all our results.
+
+
+For the polynomial $P$ in Problem~\ref{prob:waldschmidt}, put
+\[
+ d=\deg P,\qquad H=H(P),\qquad M=2+d+\log(2H).
+\]
+For an integer $T\ge1$, let $E_P(T)$ be the number of integers
+$1\le t\le T$ for which $P(t,Y)$ is zero, has degree smaller than
+$\deg_Y P$, or is reducible over $\Q$.
+
+\begin{theorem}\label{thm:main}
+Let $P\in\Z[X,Y]$ have positive degree in $Y$ and be irreducible
+in $\Q(X)[Y]$. Assume GRH for the Dedekind zeta functions of number
+fields of degree at most $d=\deg P$. Then, for every integer $T\ge1$,
+\begin{equation}\label{eq:main}
+ E_P(T)\ll \sqrt T\,d^2\bigl(M+\log(2T)\bigr)\log(2T),
+\end{equation}
+where the implied constant is absolute and effective.
+\end{theorem}
+
+\begin{corollary}\label{cor:prime}
+Under the hypotheses of Theorem~\ref{thm:main}, there is a positive
+prime $t$ such that $P(t,Y)$ is irreducible over $\Q$,
+$\deg P(t,Y)=\deg_Y P$, and
+\begin{equation}\label{eq:primebound}
+ t\ll d^4 M^2\bigl(\log(2M)\bigr)^4.
+\end{equation}
+The implied constant is absolute and effective.
+\end{corollary}
+
+If primality is not required, the same exceptional-set estimate gives
+a positive integer $t\ll d^4M^2(\log(2M))^2$: take
+$T=\lceil C d^4M^2(\log(2M))^2\rceil$ with $C$ sufficiently large
+and compare $E_P(T)$ directly with $T$. Since $d\le M$, the
+right-hand side of \eqref{eq:primebound} is
+$O(M^7)$. Thus Corollary~\ref{cor:prime} answers the logarithmic height
+version of Waldschmidt's question affirmatively under GRH. It also provides a prime specialization. In related recent work
+under GRH, Goel \cite[Theorem~A]{Goel} considers the stronger
+requirement of preserving the entire Galois group, together with
+prescribed local conditions, obtaining bounds with group-dependent
+constants. Our result concerns irreducibility and gives absolute
+polynomial dependence on the degree and the logarithmic height.
+The exponent $1/2$ on $\sqrt T$ in \eqref{eq:main} is sharp in general,
+as shown by the example $P=Y^2-X$. We do not pursue optimal exponents
+for $d$ or $H$ in this work.
+
+
+The proof compares two averages of the number of roots of a
+specialized polynomial modulo a prime. On the one hand, the prime
+ideal theorem under GRH detects the number of irreducible factors
+of $P(t,Y)$ outside a finite exceptional set. This use of prime
+ideal averages is familiar from the work of Breuillard and Varj\'u
+\cite[Theorem~8 and \S\S2--4]{BV} on random polynomials.
+On the other hand, after removing the polynomial content in $X$,
+averaging over residue classes of the parameter leads to the
+number of points on an affine plane curve irreducible over $\Q$.
+Even when this curve is not geometrically irreducible, its
+geometric components form a single Galois orbit. The coefficient
+field of one normalized component supplies a second application
+of the prime ideal theorem. The use of effective Noether forms
+keeps the primes of bad reduction under control. Finally, a
+nonnegative weight with compactly supported Fourier transform
+gives exactly uniform mass in residue classes modulo primes
+comparable to $T$.
+
+The essential point is that every number field to which we apply
+the prime ideal theorem has degree at most $d$. In particular,
+we avoid applying effective Chebotarev estimates to a Galois
+closure whose degree may be as large as $d!$.
+
+Section~\ref{sec:prelim} contains the prime ideal and coefficient
+estimates. In Section~\ref{sec:fibers} we estimate the prime average
+for individual specializations, and in Section~\ref{sec:curve} we
+estimate the corresponding average for the plane curve.
+Section~\ref{sec:proof} combines the two estimates and proves the main
+results, including the arithmetic progression version in
+Corollary~\ref{cor:progression}. The dependencies of the principal steps are displayed in
+Figure~\ref{fig:dependencies}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  b/.style={
+    draw,
+    rounded corners=1pt,
+    align=center,
+    inner sep=4pt,
+    text width=3.9cm,
+    minimum height=15mm,
+    font=\small
+  },
+  a/.style={-{Stealth[length=2mm]},semithick},
+  node distance=7mm and 5mm
+]
+
+\node[b] (weight)
+  {Uniform weights in\\
+   residue classes\\
+   Lemma~\ref{lem:weight}};
+
+\node[b,left=of weight] (fiber)
+  {Specialization average\\
+   Proposition~\ref{prop:fiber}};
+
+\node[b,right=of weight] (curve)
+  {Plane curve average\\
+   Proposition~\ref{prop:curve}};
+
+\node[b,above=of fiber,minimum height=18mm] (left)
+  {Arithmetic estimates\\
+   Lemmas~\ref{lem:primeideals}--\ref{lem:disc}};
+
+\node[b,above=of curve,minimum height=18mm] (right)
+  {Arithmetic estimates\\
+   and geometric reduction\\
+   Lemmas~\ref{lem:primeideals}--\ref{lem:disc},
+   \ref{lem:components}};
+
+\node[b,below=9mm of weight,text width=6.4cm] (main)
+  {Double counting and the exceptional-set bound\\
+   Theorem~\ref{thm:main}};
+
+\node[b,below=of main,text width=6.4cm] (cor)
+  {Prime specialization and arithmetic progressions\\
+   Corollaries~\ref{cor:prime} and~\ref{cor:progression}};
+
+\draw[a] (left)--(fiber);
+\draw[a] (right)--(curve);
+\draw[a] (fiber.south)--(main.north west);
+\draw[a] (curve.south)--(main.north east);
+\draw[a] (weight)--(main);
+\draw[a] (main)--(cor);
+
+\end{tikzpicture}
+\caption{The principal dependencies in the proof.}
+\label{fig:dependencies}
+\end{figure}
+
+
+\subsection*{Lean formalization}
+xxxxxxxx
+
+
+\subsection*{Statement on AI usage}
+The authors acknowledge the use of AI tools for
+exploratory discussions and language refinement
+during the preparation of this work. ChatGPT assisted
+in developing certain technical arguments in the
+proof of the main theorem. Codex and Doubao assisted with the Lean~4 formalization of the main theorem of this paper.
+
+
+\section{Arithmetic preliminaries}\label{sec:prelim}
+
+All logarithms are natural. The notations $O(\cdot)$ and $\ll$ have
+absolute, effective implied constants unless a dependence is indicated.
+For a nonzero polynomial with complex coefficients, $H(\cdot)$
+denotes the maximum of the absolute values of its coefficients.
+We write $\deg$ for total degree and $\deg_Y$ for degree in $Y$.
+For a univariate polynomial $f$, we denote its leading coefficient
+and discriminant by $\lc(f)$ and $\disc(f)$, respectively.
+The notation $\Res_Y$ denotes the resultant with respect to $Y$,
+and $\lc_Y$ denotes the leading coefficient with respect to $Y$.
+
+For a number field $K$, let $\OO_K$ be its ring of integers and
+let $D_K$ be the absolute value of its discriminant.
+We denote the absolute norm of a nonzero ideal $\mathfrak a$
+of $\OO_K$ by $\N\mathfrak a$, and the field norm by $\N_{K/\Q}$.
+For a rational prime $p$, write $a_K(p)$ for the number of prime
+ideals of $\OO_K$ of norm $p$, $\Z_p$ for the ring of $p$-adic
+integers, and $\overline{\Fp}$ for an algebraic closure of $\Fp$.
+
+\begin{lemma}\label{lem:primeideals}
+Let $K$ be a number field of degree $n$. Assume GRH for $\zeta_K$.
+For every real $x\ge3$,
+\begin{equation}\label{eq:pnt}
+ \sum_{x<p\le2x}a_K(p)\log p
+ =x+O\bigl(\sqrt x\,(\log D_K+n\log(2x))\log(2x)\bigr),
+\end{equation}
+where the sum is over rational primes.
+\end{lemma}
+
+\begin{proof}
+The effective prime ideal theorem under GRH, originating in the
+work of Lagarias and Odlyzko \cite{LO}, gives, in the explicit form
+of Greni\'e and Molteni \cite[Corollary~1.3]{GM},
+\[
+ \psi_K(u)=u+O\bigl(\sqrt u\,(\log D_K+n\log(2u))\log(2u)\bigr)
+ \qquad (u\ge3),
+\]
+where $\psi_K(u)=\sum_{\N\mathfrak p^{\,j}\le u}\log\N\mathfrak p$
+and the sum is over nonzero prime ideals and integers $j\ge1$.
+In $\psi_K(2x)-\psi_K(x)$, a term with
+$\N\mathfrak p^{\,j}=p^k$ and $k\ge2$ has $p\le\sqrt{2x}$.
+For a fixed rational prime $p$, summing over $j$ and prime ideals
+above $p$ contributes at most $n\log(2x)$: indeed, the contribution
+from any one prime ideal is at most $\log(2x)$, and there are at most
+$n$ such ideals. Hence all terms with $k\ge2$ contribute
+$O(n\sqrt x\log(2x))$. The remaining terms are exactly the sum in
+\eqref{eq:pnt}.
+\end{proof}
+
+We next recall elementary coefficient estimates from Jensen's formula.
+For $0\ne G\in\C[X,Y]$, let
+\[
+ m(G)=\int_0^1\int_0^1
+ \log|G(e^{2\pi i u},e^{2\pi i v})|\,du\,dv
+\]
+be its logarithmic Mahler measure, and let $\ell(G)$ be the coefficient
+of its leading monomial in the lexicographic order with $X>Y$.
+The measure is additive on products. Jensen's formula also implies
+\begin{equation}\label{eq:mahler}
+ \log|\ell(G)|\le m(G),\qquad
+ \log H(G)\le m(G)+(\deg_X G+\deg_Y G)\log 2.
+\end{equation}
+Write $G=\sum_i g_i(Y)X^i$. Applying Jensen's formula in each variable
+successively yields both inequalities; the iterated integral defining
+the Mahler measure is well defined by standard properties.
+
+
+By Gauss's lemma, write $P=cF$, where $0\ne c\in\Z[X]$ and
+$F\in\Z[X,Y]$ is primitive as a polynomial over $\Z[X]$ and irreducible
+in $\Q[X,Y]$. In particular, the integer coefficients of $F$ have
+greatest common divisor $1$. We fix this choice for the rest of the
+paper and put $a=\ell(F)$.
+
+\begin{lemma}\label{lem:height}
+With the preceding notation, $\log(2H(F))\ll M$. Suppose that
+\[
+ F=aG_1\cdots G_r
+\]
+is the factorization over $\Qbar$ into absolutely irreducible
+polynomials, normalized by $\ell(G_i)=1$. Then $aG_i$ has algebraic
+integer coefficients for every $i$, and
+\[
+ \log\bigl(2+H(\sigma(aG_i))\bigr)\ll M
+\]
+for every embedding $\sigma$ of its coefficient field into $\C$.
+\end{lemma}
+
+\begin{proof}
+As $c$ is a nonzero integral polynomial, $m(c)\ge0$. Also
+$m(P)\le\log\bigl((d+1)^2H\bigr)$, by the triangle inequality on the
+torus. Thus $m(F)\le m(P)$, and the first assertion follows from
+\eqref{eq:mahler}.
+
+All the normalized factors satisfy $m(G_i)\ge0$ by \eqref{eq:mahler}.
+Since $m(F)=\log|a|+\sum_i m(G_i)$, the same inequalities give
+\[
+ \log H(aG_i)\le m(F)+2d\log 2\ll M.
+\]
+The argument applies to every conjugate of $G_i$.
+
+Choose a number field containing the coefficients of all the $G_i$.
+At any nonarchimedean place $v$, use the Gauss norm $\|G\|_v$,
+the maximum of the $v$-adic absolute values of the coefficients.
+It is multiplicative, and $\|G_i\|_v\ge1$ by normalization. Since
+$F$ has integral coefficients,
+\[
+ |a|_v\prod_i\|G_i\|_v=\|F\|_v\le1.
+\]
+In particular, $\|aG_i\|_v\le1$ at every nonarchimedean place. This shows that the coefficients of $aG_i$ are algebraic integers.
+\end{proof}
+
+The integral lattice associated to a binary form was studied by
+Birch and Merriman \cite[Lemma~3]{BM}. Its discriminant agrees with
+that of the binary form; see also Wood \cite[\S2.1]{Wood} for the
+explicit basis and the associated ring. We include a brief proof adapted to non-monic polynomials, without
+the loss incurred by rescaling roots.
+
+
+\begin{lemma}\label{lem:disc}
+Let $f\in\Z[Y]$ be squarefree of degree $n\ge1$ with leading coefficient
+$b\ne0$. Write the finite separable $\Q$-algebra
+$\Q[Y]/(f)=\prod_{i=1}^k K_i$ as a product of number fields.
+Then
+\begin{equation}\label{eq:disc}
+ \sum_{i=1}^k\log D_{K_i}\le \log|\disc(f)|,
+ \qquad
+ \log|b\disc(f)|\ll n\log(2nH(f)).
+\end{equation}
+For a rational prime $p\nmid b\disc(f)$, the number of distinct roots
+of $f\bmod p$ in $\Fp$ is $\sum_i a_{K_i}(p)$.
+\end{lemma}
+
+\begin{proof}
+Write $f=bY^n+b_1Y^{n-1}+\cdots+b_n$, and let $\theta$ be the image
+of $Y$ in $\Q[Y]/(f)$. For $1\le j\le n-1$, put
+\[
+ \beta_j=b\theta^j+b_1\theta^{j-1}+\cdots+b_{j-1}\theta.
+\]
+These elements are integral in the product of number fields. To see
+this, consider any component and any nonarchimedean absolute value.
+If $|\theta|_v\le1$, integrality is immediate. Otherwise the equation
+$f(\theta)=0$ gives
+\[
+ \beta_j=-b_j-b_{j+1}\theta^{-1}-\cdots-b_n\theta^{j-n},
+\]
+which is again integral at $v$.
+
+The elements $1,\beta_1,\ldots,\beta_{n-1}$ form a $\Q$-basis and
+span a full-rank lattice $\Lambda$ in $\prod_i\OO_{K_i}$. Its
+trace discriminant is $\disc(f)$: the change of basis from the
+power basis has determinant $b^{n-1}$, and the power-basis
+discriminant is the square of the Vandermonde determinant of the
+roots of $f$. Consequently,
+\[
+ |\disc(f)|=[\textstyle\prod_i\OO_{K_i}:\Lambda]^2\prod_i D_{K_i}.
+\]
+The convention for a polynomial of degree one is $\disc(f)=1$.
+This proves the first inequality in \eqref{eq:disc}. The second
+follows from the identity $|b\disc(f)|=|\Res(f,f')|$ and Hadamard's
+inequality applied to the Sylvester matrix, whose order is $2n-1$
+and whose entries have absolute value at most $nH(f)$.
+
+If $p\nmid b\disc(f)$, then $\Lambda\otimes\Z_p$ equals
+$\prod_i(\OO_{K_i}\otimes\Z_p)$ by the discriminant identity. Since
+$b$ is a $p$-adic unit, the triangular change of basis gives
+$\Lambda\otimes\Z_p=\Z_p[\theta]$. Reducing modulo $p$ identifies
+$\Fp[Y]/(\overline f)$ with the product of the residue fields of
+the prime ideals above $p$ (the polynomial is squarefree modulo $p$).
+The factors isomorphic to $\Fp$ give exactly the claimed root count.
+\end{proof}
+
+\section{Prime averages for individual specializations}\label{sec:fibers}
+
+Put $n=\deg_Y F=\deg_Y P$ and let $\mathcal E\subset\Z$ be the
+set of integer zeros of the nonzero polynomial
+\[
+ c(X)\lc_Y(F)\Res_Y(F,\partial F/\partial Y).
+\]
+Here the resultant is taken in the variable $Y$; it is nonzero because
+$F$ is irreducible over $\Q(X)$, of positive degree, in characteristic
+zero. The Sylvester determinant gives $\#\mathcal E\ll d^2$.
+For $t\notin\mathcal E$, the polynomial $F(t,Y)$ is squarefree of
+degree $n$, and $P(t,Y)$ is a nonzero scalar multiple of it. Let $k_t$
+be the number of irreducible factors of $F(t,Y)$ over $\Q$ for such $t$.
+For any rational prime $p$ and any integer $t$, put
+\[
+ R_p(t)=\#\{y\in\Fp:F(t,y)=0\}.
+\]
+In particular, if the reduced polynomial is identically zero,
+$R_p(t)=p$.
+
+\begin{proposition}\label{prop:fiber}
+Assume GRH for number fields of degree at most $d$. For $x\ge3$ and
+$t\notin\mathcal E$, put
+$B(t,x)=M+\log(2x)+\log(2+|t|)$. Then
+\begin{equation}\label{eq:fiber}
+ \sum_{x<p\le2x}R_p(t)\log p
+ \ge k_t x-O\bigl(d^2 B(t,x)\bigl(\sqrt x\log(2x)+d\bigr)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $f=F(t,Y)$ and $b=\lc(f)$. Lemma~\ref{lem:height} gives
+\[
+ \log(2H(f))\ll M+d\log(2+|t|).
+\]
+Apply Lemma~\ref{lem:disc} to $f$ and write
+$\Q[Y]/(f)=\prod_{i=1}^{k_t}K_i$. Then
+\[
+ \sum_i [K_i:\Q]=n\le d,\qquad
+ \sum_i\log D_{K_i}\le\log|b\disc(f)|\ll d^2B(t,x).
+\]
+At every prime not dividing $b\disc(f)$, Lemma~\ref{lem:disc}
+identifies $R_p(t)$ with $\sum_i a_{K_i}(p)$. At the remaining
+primes use $R_p(t)\ge0$ and $\sum_i a_{K_i}(p)\le d$. Their total
+logarithmic weight is at most $\log|b\disc(f)|$.
+Summing \eqref{eq:pnt} over the fields $K_i$ and subtracting the
+possible loss at these primes proves \eqref{eq:fiber}.
+\end{proof}
+
+\section{Prime averages for the plane curve}\label{sec:curve}
+
+For each rational prime $p$, let
+\[
+ N_p=\#\{(x,y)\in\Fp^2:F(x,y)=0\}.
+\]
+Because $F$ is primitive over $\Z$, its reduction is not the zero
+polynomial for any prime $p$. The elementary polynomial zero bound
+therefore gives $N_p\le dp$ for every $p$.
+
+We first control the reduction of the geometric irreducible components
+of $F=0$. The absolute factorization in Lemma~\ref{lem:height} has no
+repeated factors, and the normalized factors form a single orbit under
+$\operatorname{Gal}(\Qbar/\Q)$: the product over any orbit is a
+rational polynomial, so irreducibility over $\Q$ implies both
+assertions. Their common total degree $e$ satisfies $re=\deg F\le d$.
+
+\begin{lemma}\label{lem:components}
+There exist a number field $L$ of degree $r\le d$ and a finite set
+$\mathcal S$ of rational primes such that
+\begin{equation}\label{eq:bad}
+ \log D_L\ll d^2M,\qquad \sum_{p\in\mathcal S}\log p\ll d^2 M.
+\end{equation}
+For $p\notin\mathcal S$, the reduction of $F$ has exactly $r$ distinct
+absolutely irreducible factors of degree $e$ over
+$\overline{\Fp}$, of which exactly $a_L(p)$ are defined over $\Fp$
+when normalized to have leading coefficient $1$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the field generated over $\Q$ by the coefficients of
+$G_1$. The orbit description above implies $[L:\Q]=r$. Denote the
+coefficients of $aG_1$ by $u_1,\ldots,u_s$, with zeros included if
+necessary; thus $s\le(d+1)^2$. By Lemma~\ref{lem:height}, they are
+algebraic integers, and every conjugate of every $u_j$ has absolute
+value at most $\exp(CM)$ for an absolute constant $C$.
+
+There is a linear combination
+$\alpha=\sum_{j=1}^s m_j u_j$ with integers $0\le m_j\le r^2$
+whose values at the $r$ embeddings of $L$ into $\C$ are all distinct.
+Indeed, for each pair of distinct embeddings the forbidden
+combinations lie in a proper hyperplane, because the $u_j$ generate
+$L$. Each such hyperplane meets the grid $\{0,\ldots,r^2\}^s$ in at
+most $(r^2+1)^{s-1}$ points, and there are fewer than $r^2+1$ pairs.
+Hence $\alpha$ generates $L$ and is integral. If $g$ is its monic
+minimal polynomial, every root of $g$ has absolute value at most
+$\exp(C'M)$ for an absolute $C'$. The product formula for its
+polynomial discriminant yields
+\[
+ \log|\disc(g)|\ll r^2 M.
+\]
+In particular, $D_L\le |\disc(g)|$ by the discriminant-index formula.
+
+For the absolute irreducibility of the reductions, we use the
+effective Noether forms of Ruppert \cite{Ruppert}; see also
+Gao \cite{Gao} for related irreducibility criteria in positive
+characteristic. By \cite[Theorem~1]{BCN}, for $e\ge2$ there is a
+finite family of integral polynomials $\Phi$ in the coefficient
+variables of a bivariate polynomial of total degree at most $e$,
+satisfying
+\[
+ \deg\Phi\le e^2-1,\qquad
+ \|\Phi\|_1\le e^{3e^2-3}
+ \left(\binom{e+2}{2}2^e\right)^{e^2-1}.
+\]
+Here $\|\Phi\|_1$ denotes the sum of the absolute values of the
+coefficients of $\Phi$. Over a field of characteristic zero, their
+simultaneous vanishing characterizes polynomials that are not
+absolutely irreducible of degree $e$.
+
+We shall only need the following one-sided implication in arbitrary
+characteristic: if one of these integral forms is nonzero on the
+coefficient tuple of a polynomial of degree at most $e$, then that
+polynomial has degree $e$ and is absolutely irreducible.
+
+To verify this, first observe that every such form vanishes
+identically upon setting all coefficient variables of total degree
+$e$ equal to zero. Indeed, this identity holds over $\C$ and hence
+over $\Z$. Next, for each $1\le j\le e-1$, let $U$ and $V$ be
+polynomials of total degrees at most $j$ and $e-j$, respectively,
+with independent indeterminate coefficients. The polynomial
+obtained by evaluating $\Phi$ on the coefficient tuple of $UV$
+is identically zero: over $\C$, it vanishes on the Zariski-open
+dense subset on which $U$ and $V$ have degrees exactly $j$ and
+$e-j$. As this is an identity over $\Z$, it remains valid after
+reduction in every characteristic. Applying these identities
+over the algebraic closure of the field in question proves the
+claimed implication.
+
+Choose one such form for which $\eta=\Phi(aG_1)\ne0$, where evaluation
+is on the coefficient tuple. Then $\eta$ is an algebraic integer in
+$L$, and the displayed bounds and Lemma~\ref{lem:height} give
+\[
+ \log|\N_{L/\Q}(\eta)|\ll r e^2 M\le d^2 M.
+\]
+In fact each conjugate of $\eta$ has logarithmic absolute value at
+most $O(e^2M)$, since $e\le d\le M$. If $e=1$, put $\eta=1$;
+no Noether form is needed for linear factors.
+
+Take $\mathcal S$ to consist of the primes at most $d^2$ and the
+prime divisors of the nonzero integer
+$a\disc(g)\N_{L/\Q}(\eta)$. Its logarithmic weight satisfies
+\eqref{eq:bad}, using $\log|a|\ll M$ and the elementary bound
+$\sum_{p\le d^2}\log p\ll d^2\log(2d)$. For $p\notin\mathcal S$,
+reduce all conjugates of $G_1$ at a prime above $p$ in a common
+number field containing their coefficients. Since $p\nmid a$, the
+coefficients are integral there. The Noether form chosen above
+is nonzero on the reduction of every conjugate of $aG_1$, because
+$p\nmid\N_{L/\Q}(\eta)$. Thus every reduced factor has degree $e$
+and is absolutely irreducible; for $e=1$ this follows directly from
+the normalization. The reductions are distinct, since their
+coefficient combinations give the distinct roots of $g\bmod p$.
+The factorization of $F$ therefore reduces to a factorization into
+exactly these $r$ distinct components.
+
+The permutation of the reduced factors induced by the $p$-power
+Frobenius on their coefficients agrees with its permutation of the
+roots of $g\bmod p$: the correspondence is the linear combination
+of coefficients of $aG_i$ defining the corresponding conjugate of
+$\alpha$. This correspondence is bijective and is defined over $\Fp$.
+Consequently the number of fixed normalized factors is the number of
+roots of $g$ in $\Fp$, which is $a_L(p)$ by Lemma~\ref{lem:disc}.
+\end{proof}
+
+\begin{proposition}\label{prop:curve}
+Assume GRH for number fields of degree at most $d$. For $x\ge3$,
+\begin{equation}\label{eq:curve}
+ \sum_{x<p\le2x}\frac{N_p}{p}\log p
+ \le x+O\bigl(d^2(M+\log(2x))
+             (\sqrt x\log(2x)+d)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the field $L$ and the set $\mathcal S$ of
+Lemma~\ref{lem:components}. For $p\notin\mathcal S$, each geometric
+component defined over $\Fp$ has at most
+$p+1+(e-1)(e-2)\sqrt p$ rational points, by applying the Weil bound
+for singular projective plane curves in the form of Aubry and Perret
+\cite[Corollary~2.5]{AP} to its projective closure.
+A rational point lying on a component not fixed by Frobenius also
+lies on its distinct Frobenius conjugate. By B\'ezout's theorem,
+the number of points in all pairwise intersections of distinct
+components is at most $\binom r2 e^2\le d^2/2$. Since
+$r e^2\le d^2$, these observations give
+\[
+ N_p\le a_L(p)p+O(d^2\sqrt p).
+\]
+The same estimate need not hold at the excluded primes, but
+$N_p/p\le d$ for all of them. Their contribution to the upper bound
+is at most $d\sum_{p\in\mathcal S}\log p\ll d^3M$.
+The total point-counting error at good primes is
+$O(d^2\sqrt x\log(2x))$, by the elementary bound on the number of
+integers in $(x,2x]$. Now apply \eqref{eq:pnt} to $L$, which has
+degree at most $d$ and $\log D_L\ll d^2M$ by \eqref{eq:bad}.
+This proves \eqref{eq:curve}.
+\end{proof}
+
+\section{Double counting and the main theorem}\label{sec:proof}
+
+\begin{lemma}\label{lem:weight}
+Let $T\ge1$ be an integer, and define
+\[
+ w(u)=\begin{cases}
+ (\sin(\pi u)/(\pi u))^2,&u\ne0,\\
+ 1,&u=0,
+ \end{cases}
+ \qquad w_t=w\bigl((t-T/2)/T\bigr)\quad(t\in\Z).
+\]
+For integers $q$ with $1\le q\le T$ and any integer $a_0$,
+\begin{equation}\label{eq:period}
+ \sum_{t\equiv a_0\bmod q} w_t=\frac{T}{q}.
+\end{equation}
+Moreover, $w_t\ge4/\pi^2$ for $1\le t\le T$, $0\le w_t\le1$
+for all $t$, and
+\begin{equation}\label{eq:moment}
+ \sum_{t\in\Z}w_t\bigl(M+\log(2T)+\log(2+|t|)\bigr)
+ \ll T\bigl(M+\log(2T)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With the convention $\widehat w(\xi)=\int_{\R}w(u)e^{-2\pi i u\xi}\,du$,
+the Fourier transform of $w$ is $(1-|\xi|)_+$, where $z_+=\max(z,0)$.
+This follows by convolving the indicator of $[-1/2,1/2]$ with itself.
+The periodization of $u\mapsto w((u-T/2)/T)$ with period $q$ is
+continuous, since the summands have quadratic decay uniformly on a
+period. Its $k$th Fourier coefficient is
+\[
+ \frac{T}{q}e^{-2\pi i k(T/2)/q}
+ \bigl(1-|k|T/q\bigr)_+\qquad(k\in\Z).
+\]
+All nonconstant coefficients vanish when $q\le T$. Uniqueness of
+Fourier coefficients for continuous periodic functions gives
+\eqref{eq:period}; in particular $\sum_{t\in\Z}w_t=T$.
+The lower bound on $[1,T]\cap\Z$ follows from
+$\sin v\ge2v/\pi$ for $0\le v\le\pi/2$, and the upper bound from
+$|\sin v|\le |v|$.
+
+For $|t|\le2T$, the factor multiplying $w_t$ in \eqref{eq:moment}
+is $O(M+\log(2T))$, and the total weight is at most $T$.
+For $2^h T<|t|\le2^{h+1}T$ with $h\ge1$, the total weight is
+$O(T2^{-h})$ and the same quantity is $O(M+\log(2T)+h)$.
+Summing these bounds proves \eqref{eq:moment}.
+\end{proof}
+
+We now prove Theorem~\ref{thm:main}.
+
+\begin{proof}
+It suffices to consider $T\ge\max(12,4d^2)$, since for smaller $T$
+the asserted upper bound follows from $E_P(T)\le T$ by increasing
+its absolute constant. Set $x=T/4$ and $B=M+\log(2T)$.
+Let $J_T$ count the integers $t\in[1,T]\setminus\mathcal E$ for
+which $F(t,Y)$ is reducible. Then $E_P(T)\le J_T+O(d^2)$, and
+$k_t\ge1$ for every $t\notin\mathcal E$, with $k_t\ge2$ on the
+integers counted by $J_T$.
+
+Consider the absolutely convergent sum
+\[
+ S=\sum_{t\in\Z}w_t\sum_{x<p\le2x}R_p(t)\log p.
+\]
+Absolute convergence follows from $0\le R_p(t)\le p$ and
+$\sum_t w_t=T$. Since $R_p(t)$ depends only on $t\bmod p$, and
+$\sum_{a_0\bmod p}R_p(a_0)=N_p$, the identity \eqref{eq:period}
+gives
+\begin{equation}\label{eq:double}
+ S=T\sum_{x<p\le2x}\frac{N_p}{p}\log p.
+\end{equation}
+Applying Proposition~\ref{prop:curve} to \eqref{eq:double}, and using
+$d\le\sqrt x$ and $x=T/4$, yields
+\begin{equation}\label{eq:upper}
+ S\le Tx+O(T^{3/2}d^2 B\log(2T)).
+\end{equation}
+
+On the other hand, discard the nonnegative contribution of
+$t\in\mathcal E$. By Proposition~\ref{prop:fiber} and the first
+moment bound \eqref{eq:moment}, we obtain
+\[
+ S\ge x\sum_{t\notin\mathcal E}w_t k_t
+       -O(T^{3/2}d^2 B\log(2T)).
+\]
+By Lemma~\ref{lem:weight}, $\#\mathcal E\ll d^2$, and the definition
+of $J_T$,
+\[
+ \sum_{t\notin\mathcal E}w_t k_t
+ \ge T-O(d^2)+\frac4{\pi^2}J_T.
+\]
+Comparing the resulting lower bound with \eqref{eq:upper} and
+using $x=T/4$, we conclude that
+\[
+ J_T\ll d^2+\sqrt T\,d^2 B\log(2T).
+\]
+Together with the estimate for $E_P(T)$ in terms of $J_T$, this
+proves \eqref{eq:main}.
+\end{proof}
+
+We next prove Corollary~\ref{cor:prime}.
+
+\begin{proof}
+Let $C\ge2$ be an absolute constant to be chosen and set
+\[
+ T=\left\lceil C d^4 M^2\bigl(\log(2M)\bigr)^4\right\rceil.
+\]
+The elementary Chebyshev lower bound gives $\pi(T)\gg T/\log(2T)$,
+where $\pi(T)$ is the number of rational primes at most $T$.
+By Theorem~\ref{thm:main},
+\[
+ \frac{E_P(T)}{\pi(T)}\ll
+ \frac{d^2(M+\log(2T))(\log(2T))^2}{\sqrt T}.
+\]
+Since $1\le d\le M$ and $M\ge2$, we have
+$\log(2T)\ll(1+\log C)\log(2M)$ and
+$M+\log(2T)\ll(1+\log C)M$, uniformly in $P$. The right-hand side
+is therefore $O((1+\log C)^3/\sqrt C)$.
+Choosing an absolute $C$ sufficiently large makes the ratio less
+than $1$. At least one prime at most $T$ is not counted by $E_P(T)$,
+which proves \eqref{eq:primebound}.
+\end{proof}
+
+We conclude this section with a straightforward extension to
+arithmetic progressions. The conclusion concerns primality of the index in the
+progression, not necessarily primality of the specialization itself.
+
+\begin{corollary}\label{cor:progression}
+Under the hypotheses of Theorem~\ref{thm:main}, let $m\ge1$ and
+$0\le a_0<m$ be integers. There is a prime $u$ satisfying
+\[
+ u\ll d^4 M_m^2\bigl(\log(2M_m)\bigr)^4,
+ \qquad M_m=M+d\log(2m),
+\]
+such that $P(a_0+mu,Y)$ is irreducible over $\Q$ and has degree
+$\deg_Y P$. The implied constant is absolute and effective.
+\end{corollary}
+
+\begin{proof}
+The polynomial $Q(X,Y)=P(a_0+mX,Y)$ has total degree $d$, the same
+$Y$-degree as $P$, and is irreducible in $\Q(X)[Y]$ because the
+substitution $X\mapsto a_0+mX$ is an automorphism of $\Q(X)$.
+The binomial theorem gives
+$H(Q)\le (d+1)^2 H(P)(2m)^d$.
+In particular, $2+d+\log(2H(Q))\ll M_m$.
+Apply Corollary~\ref{cor:prime} to $Q$.
+\end{proof}
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AP}
+Y.~Aubry and M.~Perret,
+\emph{A Weil theorem for singular curves},
+in Arithmetic, Geometry and Coding Theory (Luminy, 1993),
+R.~Pellikaan, M.~Perret and S.~G. Vl\u{a}du\c{t} (eds.),
+Walter de Gruyter, Berlin, 1996, pp.~1--7.
+
+\bibitem{BM}
+B.~J. Birch and J.~R. Merriman,
+\emph{Finiteness theorems for binary forms with given discriminant},
+Proc. London Math. Soc. (3) \textbf{24} (1972), 385--394.
+
+\bibitem{BV}
+E.~Breuillard and P.~P. Varj\'u,
+\emph{Irreducibility of random polynomials of large degree},
+Acta Math. \textbf{223} (2019), 195--249.
+
+\bibitem{BCN}
+L.~Bus\'e, G.~Ch\`eze and S.~Najib,
+\emph{Noether forms for the study of non-composite rational functions
+and their spectrum},
+Acta Arith. \textbf{147} (2011), 217--231.
+
+\bibitem{CDHNV}
+R.~Cluckers, P.~D\`ebes, Y.~I. Hendel, K.~H. Nguyen and F.~Vermeulen,
+\emph{Improvements on dimension growth results and effective Hilbert's
+irreducibility theorem},
+Forum Math. Sigma \textbf{13} (2025), Paper No.~e153.
+
+\bibitem{Cohen}
+S.~D. Cohen,
+\emph{The distribution of Galois groups and Hilbert's irreducibility theorem},
+Proc. London Math. Soc. (3) \textbf{43} (1981), 227--250.
+
+\bibitem{Debes96}
+P.~D\`ebes,
+\emph{Hilbert subsets and $s$-integral points},
+Manuscripta Math. \textbf{89} (1996), 107--137.
+
+\bibitem{Debes16}
+P.~D\`ebes,
+\emph{Reduction and specialization of polynomials},
+Acta Arith. \textbf{172} (2016), 175--197.
+
+\bibitem{DW}
+P.~D\`ebes and Y.~Walkowiak,
+\emph{Bounds for Hilbert's irreducibility theorem},
+Pure Appl. Math. Q. \textbf{4} (2008), 1059--1083.
+
+\bibitem{Fried}
+M.~Fried,
+\emph{On Hilbert's irreducibility theorem},
+J. Number Theory \textbf{6} (1974), 211--231.
+
+\bibitem{Gao}
+S.~Gao,
+\emph{Factoring multivariate polynomials via partial differential equations},
+Math. Comp. \textbf{72} (2003), 801--822.
+
+\bibitem{Goel}
+D.~Goel,
+\emph{Hilbert's irreducibility theorem holds at small primes with prescribed local behavior},
+preprint, 2026, \href{https://hexagonmath.org/2612.01115v1}{Hexagon 2612.01115v1}.
+
+\bibitem{GM}
+L.~Greni\'e and G.~Molteni,
+\emph{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH},
+Math. Comp. \textbf{85} (2016), 889--906.
+
+\bibitem{Hilbert}
+D.~Hilbert,
+\emph{Ueber die Irreducibilit\"at ganzer rationaler Functionen mit ganzzahligen Coefficienten},
+J. Reine Angew. Math. \textbf{110} (1892), 104--129.
+
+\bibitem{LO}
+J.~C. Lagarias and A.~M. Odlyzko,
+\emph{Effective versions of the Chebotarev density theorem},
+in Algebraic Number Fields (Durham, 1975), A.~Fr\"ohlich (ed.),
+Academic Press, London, 1977, pp.~409--464.
+
+\bibitem{OAI}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+preprint, 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{available online}.
+
+\bibitem{PS}
+M.~Paredes and R.~Sasyk,
+\emph{Effective Hilbert's irreducibility theorem for global fields},
+Israel J. Math. \textbf{261} (2024), 851--877.
+
+\bibitem{Ruppert}
+W.~Ruppert,
+\emph{Reduzibilit\"at ebener Kurven},
+J. Reine Angew. Math. \textbf{369} (1986), 167--191.
+
+\bibitem{SZ}
+A.~Schinzel and U.~Zannier,
+\emph{The least admissible value of the parameter in Hilbert's irreducibility theorem},
+Acta Arith. \textbf{69} (1995), 293--302.
+
+\bibitem{Waldschmidt}
+M.~Waldschmidt,
+\emph{Open Diophantine problems},
+Mosc. Math. J. \textbf{4} (2004), 245--305.
+
+\bibitem{Walkowiak}
+Y.~Walkowiak,
+\emph{Th\'eor\`eme d'irr\'eductibilit\'e de Hilbert effectif},
+Acta Arith. \textbf{116} (2005), 343--362.
+
+\bibitem{Wood}
+M.~M. Wood,
+\emph{Rings and ideals parameterized by binary $n$-ic forms},
+J. London Math. Soc. (2) \textbf{83} (2011), 208--231.
+
+\end{thebibliography}
+\end{document}

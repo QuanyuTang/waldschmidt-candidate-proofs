@@ -1,0 +1,762 @@
+\documentclass[a4paper,reqno,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xurl,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\nearest}[1]{\lVert #1\rVert_{\R/\Z}}
+\newcommand{\repo}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/#1}{#2}}
+
+\title[Waldschmidt's quantitative density conjecture]
+{A conditional proof of Waldschmidt's quantitative density conjecture for abelian varieties}
+
+
+\author[Q.~Tang]{Quanyu Tang}
+\address{School of Mathematical Sciences, University of Science and Technology of China, Hefei 230026, P. R. China}
+\email{tangquanyu827@gmail.com}
+
+\author[L.~Wu]{Lei Wu}
+\address{School of Mathematics, Sichuan University, Chengdu 610064, P. R. China}
+\email{leiwu0829@163.com}
+
+\author[S.~Xu]{Shenhao Xu}
+\address{Technical College for the Deaf, Tianjin University of Technology, Tianjin, P. R. China}
+\email{shenhaoxu7172@stud.tjut.edu.cn}
+
+
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+The distribution of rational points in the real locus of an algebraic
+variety has long been a subject of interest in arithmetic geometry.
+Mazur \cite[Conjecture~1]{Mazur} conjectured that if $X$ is a smooth
+variety over $\Q$ and $X(\Q)$ is Zariski dense in $X$, then the
+closure of $X(\Q)$ in $X(\R)$ is a union of connected components
+of $X(\R)$. Although this conjecture fails in general, as shown by
+Colliot-Th\'el\`ene, Skorobogatov and Swinnerton-Dyer
+\cite[Section~5]{CTSSD}, the case of abelian varieties leads to
+particularly natural problems concerning finitely generated
+subgroups of compact real tori.
+
+Let $K\subset\R$ be a number field and let $A/K$ be an abelian variety
+of dimension $g\geq 1$. Fix a projective embedding over $K$ associated
+with a symmetric very ample line bundle. We write $\widehat h$ for the
+associated N\'eron--Tate height and use the projective distance
+\[
+ \dist(\zeta,\xi)=
+ \frac{\max_{i,j}|\zeta_i\xi_j-\zeta_j\xi_i|}
+ {\max_i|\zeta_i|\max_j|\xi_j|}
+\]
+for points with homogeneous coordinates $(\zeta_i)$ and $(\xi_i)$.
+Let $A(\R)^0$ denote the identity component of $A(\R)$ and let
+$\ell=\rank_{\Z} A(K)$. By the Mordell--Weil theorem,
+$A(K)$ is finitely generated, and the canonical height extends
+to a positive definite quadratic form on $A(K)\otimes_{\Z}\R$;
+see \cite[Theorem~C.0.1 and Proposition~B.5.3]{HS}.
+Consequently, the number of points in $A(K)$ of canonical height
+at most $H$ is $O(H^{\ell/2})$ as $H\to\infty$. The intersection of a
+sufficiently small projective ball of radius $r$ with $A(\R)^0$ has
+volume at most $Cr^g$, uniformly in its center, by compactness and
+the local equivalence of projective and Riemannian distances. A covering
+by the points of height at most $H$ therefore requires
+$1\leq C' H^{\ell/2}r^g$. In particular, its radius cannot be
+$o(H^{-\ell/(2g)})$. In 1999,
+Waldschmidt formulated the following conjecture, which predicts that
+this exponent is optimal up to an arbitrarily small loss; see
+\cite[Conjecture~1.1]{W99} and its restatement in
+\cite[Conjecture~4.19]{W04}.
+
+Here and throughout, simplicity over $K$ means that $A$ has no
+nonzero proper abelian subvariety defined over $K$.
+
+\begin{conjecture}\label{conj:wald}
+Suppose that $A$ is simple over $K$. For every $\varepsilon>0$ there
+exists $H_0>0$ such that for every $H\geq H_0$ and every
+$\zeta\in A(\R)^0$ there is a point $\gamma\in A(K)$ satisfying
+\[
+ \widehat h(\gamma)\leq H,\qquad
+ \dist(\zeta,\gamma)\leq H^{-\ell/(2g)+\varepsilon}.
+\]
+\end{conjecture}
+
+For positive rank, Waldschmidt's conjecture implies the qualitative
+density of $A(K)$ in $A(\R)^0$, in the sense that the closure contains
+that component. Waldschmidt \cite[Theorems~1.2 and~1.3]{W99}
+obtained quantitative estimates for elliptic curves and for simple
+abelian varieties of sufficiently large Mordell--Weil rank.
+His transference argument \cite[Lemma~5.1]{W99} expresses the
+conjecture in terms of simultaneous approximation involving real
+abelian logarithms. More recently, Fishman, Lambert, Merrill and Simmons
+\cite[Theorem~1.5]{FLMS} established an equivalent formulation
+of Waldschmidt's conjecture in terms of Diophantine approximation
+of matrices. They also proposed a weaker pointwise approximation
+conjecture \cite[Conjecture~1.6]{FLMS} and proved it for elliptic
+curves of rank one \cite[Theorem~3.1]{FLMS}. The latter result
+does not yield the uniform estimate in
+Conjecture~\ref{conj:wald}.
+
+The purpose of this note is to deduce the conjecture from two
+arithmetic statements: a period orbit statement for compatible
+realizations of algebraic cohomology and a subspace theorem over
+the field of curve periods. Both are stated precisely in Section~\ref{sec:inputs} and are treated here as hypotheses, denoted by \textup{(P)} and \textup{(S)}, respectively. These results are established in separate work \cite{OAIperiod,OAIsubspace}.
+
+
+\begin{theorem}\label{thm:main}
+Assume \textup{(P)} and \textup{(S)}. Let $A$ be a simple abelian
+variety over a real number field $K$, and retain the notation of
+Conjecture~\ref{conj:wald}. For every $\varepsilon>0$ there exists
+$H_0>0$ such that for every $H\geq H_0$ and every $\zeta\in A(\R)^0$
+there exists $\gamma\in A(K)\cap A(\R)^0$ with
+\[
+ \widehat h(\gamma)\leq H,\qquad
+ \dist(\zeta,\gamma)\leq H^{-\ell/(2g)+\varepsilon}.
+\]
+\end{theorem}
+
+The main step in the deduction is to establish the rank conditions
+required by the subspace theorem for the matrix of real logarithms
+of a Mordell--Weil basis. Entries of this matrix need not be algebraically independent, as endomorphisms of $A$ may impose relations among its columns. Instead, we consider the
+abelian subvariety of $A^\ell$ generated by a multiple of the tuple
+of basis points. The Kummer theorem of Ribet and Jossen gives a full
+translation subgroup in the relative cohomology associated with this
+tuple. Hypothesis \textup{(P)} then gives algebraic independence of
+its real logarithmic coordinates in the period lattice of that
+subvariety. This is related to the study of periods of $1$-motives
+and the generalized period conjecture; see \cite{Bertolin}.
+The simplicity of $A$ supplies the needed rank conditions.
+Analogous rank obstructions arise in metric Diophantine approximation on matrix spaces \cite{ABRS}, but a general metric result does not directly yield the bound we need for our specific matrix.
+Hypothesis \textup{(S)} yields a lower bound for the dual simultaneous
+approximation problem, to which Waldschmidt's transference lemma applies.
+
+The dependencies in the proof are summarized below.
+\begin{center}
+\begin{tikzpicture}[
+ every node/.style={font=\footnotesize,align=center},
+ box/.style={
+   draw,
+   rounded corners=2pt,
+   inner sep=4pt,
+   text width=38mm
+ },
+ wide/.style={box,text width=51mm},
+ >=Stealth,
+ node distance=6mm and 8mm
+]
+ \node[box] (period)
+ {\textup{(P)} and\\Ribet--Jossen};
+
+ \node[box,right=of period] (curve)
+ {Curve realization\\Lemma~\ref{lem:curve}};
+
+ \node[wide,below=of period,xshift=23mm] (logs)
+ {Algebraic independence\\Proposition~\ref{prop:logs}};
+
+ \node[box,below=of period,yshift=-20mm] (matrix)
+ {Matrix rank lemma\\Lemma~\ref{lem:matrix}};
+
+ \node[wide,right=of matrix] (rank)
+ {Logarithm matrix rank\\Proposition~\ref{prop:tuple}};
+
+ \node[box,below=of matrix] (sub)
+ {\textup{(S)} and\\Lemma~\ref{lem:estimate}};
+
+ \node[wide,below=of rank] (dual)
+ {Dual approximation\\\eqref{eq:dual}};
+
+ \node[wide,below=of dual] (main)
+ {Transference and height\\Theorem~\ref{thm:main}};
+
+ \draw[->] (period) -- (logs);
+ \draw[->] (curve) -- (logs);
+ \draw[->] (logs) -- (rank);
+ \draw[->] (matrix) -- (rank);
+ \draw[->] (rank) -- (dual);
+ \draw[->] (sub) -- (dual);
+ \draw[->] (dual) -- (main);
+\end{tikzpicture}
+\end{center}
+
+Section~\ref{sec:inputs} records the two arithmetic hypotheses.
+Section~\ref{sec:periods} treats periods and real logarithms.
+Section~\ref{sec:linear} establishes the linear-algebraic and
+Diophantine estimates. Section~\ref{sec:proof} completes the proof of the main theorem
+and establishes Theorem~\ref{thm:elliptic} under \textup{(S)} alone.
+
+\subsection*{Lean formalization}
+xxxxxxxx
+
+
+\subsection*{Statement on AI usage}
+The authors acknowledge the use of AI tools for
+exploratory discussions and language refinement
+during the preparation of this work. ChatGPT assisted
+in developing certain technical arguments in the
+proof of the main theorem. Codex and Doubao assisted with the Lean~4 formalization of the main theorem of this paper.
+
+
+
+
+\section{The arithmetic hypotheses}\label{sec:inputs}
+
+We fix an algebraic closure $\Qbar\subset\C$ of $\Q$. Let $\F$
+be the subfield of $\C$ generated over $\Qbar$ by the iterated integrals
+of regular algebraic one-forms on smooth affine curves over $\Qbar$,
+along piecewise $C^1$ paths with algebraic endpoints. Ordinary
+integrals are included as iterated integrals of length one.
+For a finite-dimensional coordinate vector, $\norm{\cdot}$ denotes
+its maximum norm, and for $t\in\R$ we put
+$\nearest{t}=\min_{k\in\Z}|t-k|$.
+
+We state both hypotheses below in the precise form we shall use.
+
+
+\medskip
+\noindent\textbf{(P) Period orbit statement.}
+Let $V$ be a system over a number field obtained as a compatible
+subquotient of the cohomology of a smooth projective curve relative
+to a reduced divisor. Here compatibility means that the subquotient
+maps are defined in the rational Betti mixed Hodge, algebraic de Rham
+and $2$-adic \'etale realizations and agree under comparison. Let $c$
+be the Betti-to-de Rham comparison in rational Betti and algebraic
+de Rham bases. The identity component of the Zariski closure of
+the $2$-adic Galois image descends to a group $G$ over $\Q$ in these
+Betti coordinates. Every polynomial with coefficients in $\Qbar$
+that vanishes at $c^{-1}$ also vanishes on $G(\C)c^{-1}$.
+
+\smallskip
+This is a special case of the period orbit bound in
+\cite[Theorem~7.3]{OAIperiod}; see also
+\cite[Section~8.1]{OAIperiod} for the definition of a compatibly
+presented system. A reduced divisor on a smooth curve is a
+smooth, possibly disconnected, zero-dimensional scheme.
+
+\medskip
+\noindent\textbf{(S) Subspace theorem over $\F$.}
+Let $s\geq 2$, and let $L_1,\ldots,L_s$ be linearly independent
+linear forms on $\C^s$ with coefficients in $\F$. For every
+$\delta>0$, the vectors $b\in\Z^s\setminus\{0\}$ satisfying
+\[
+ \prod_{i=1}^s |L_i(b)|\leq \norm{b}^{-\delta}
+\]
+are contained in a finite union of proper rational linear subspaces
+of $\Q^s$.
+
+\smallskip
+This is the specialization to the empty set of finite places of
+the statement \texttt{integer\_subspace} in
+\cite{OAIsubspace}. It extends the classical subspace theorem
+of Schmidt \cite{Schmidt} beyond algebraic coefficients.
+This subspace theorem appears among the formalized comparator statements in the Lean documentation for \cite{OAIsubspace}, while the general monodromy theorem for period relations lies outside the scope of that formalization. We adopt both \textup{(P)} and \textup{(S)} as working hypotheses throughout the paper.
+
+
+\section{Periods and real abelian logarithms}\label{sec:periods}
+
+For an abelian variety $B$ over a subfield of $\R$, write
+$\Lambda_B=\ker(\exp_B:\Lie B(\R)\to B(\R)^0)$ for its real period
+lattice. Under complex analytic uniformization, $\Lambda_B$ identifies
+with the subgroup $H_1(B(\C),\Z)^+$ fixed by complex conjugation.
+It is a lattice of rank $\dim B$ in $\Lie B(\R)$. A real logarithm of
+$P\in B(\R)^0$ is an element $v\in\Lie B(\R)$ with $\exp_B(v)=P$.
+
+For a pair $(X,D)$ defined over a number field, we use
+$H^1(X,D)$ to denote its compatible system of rational Betti,
+algebraic de Rham and $2$-adic \'etale realizations.
+When writing Betti homology explicitly, we use the notation
+$H_1(X(\C),D(\C);\Q)$.
+
+\begin{lemma}\label{lem:curve}
+Let $B$ be a positive-dimensional abelian variety over a real number
+field $K$, and let $P\in B(K)\cap B(\R)^0$ be nonzero.
+The relative cohomology $H^1(B,\{0,P\})$ is a compatible subobject
+of the cohomology of a smooth projective curve relative to a reduced
+divisor, after a finite extension of the field of definition.
+The coordinates of any real logarithm of $P$ in a $\Z$-basis of
+$\Lambda_B$ belong to $\F$.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth geometrically connected projective curve $C\subset B$
+passing through $0$ and $P$. If $\dim B=1$, take $C=B$.
+Otherwise, take successive sufficiently ample smooth hyperplane
+sections containing these two points. Bertini's theorem applies away
+from the prescribed points, and separation of first jets by sufficiently
+high powers of the ample bundle permits smoothness at the points as
+well. Such sections can be chosen over a finite extension of $K$.
+By weak Lefschetz, the map $H_1(C(\C),\Q)\to H_1(B(\C),\Q)$ is
+surjective. Put $D=\{0,P\}\subset C$. The long exact sequences of the
+two pairs give a commutative diagram with exact rows
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),
+ every node/.style={font=\small},>=Stealth]
+ \node (a) at (0,0) {$0$};
+ \node (b) at (1.4,0) {$H_1(C,\Q)$};
+ \node (c) at (4.0,0) {$H_1(C,D;\Q)$};
+ \node (d) at (6.3,0) {$\Q$};
+ \node (e) at (7.4,0) {$0$};
+ \node (f) at (0,-0.9) {$0$};
+ \node (g) at (1.4,-0.9) {$H_1(B,\Q)$};
+ \node (h) at (4.0,-0.9) {$H_1(B,D;\Q)$};
+ \node (i) at (6.3,-0.9) {$\Q$};
+ \node (j) at (7.4,-0.9) {$0$};
+ \foreach \x/\y in {a/b,b/c,c/d,d/e,f/g,g/h,h/i,i/j}
+   \draw[->] (\x)--(\y);
+ \draw[->] (b)--(g); \draw[->] (c)--(h);
+ \draw[->] (d)--node[right] {$\mathrm{id}$} (i);
+\end{tikzpicture}
+\]
+where we abbreviate the complex loci in Betti homology by the names
+of the varieties. The boundary generator is $P-0$.
+Surjectivity of the first nontrivial vertical map implies that of
+the middle map. Dualizing gives the required injection in cohomology;
+functoriality of comparison and of mixed Hodge structures gives the
+compatibility in the three realizations.
+
+Write $h=\dim B$ and choose a $K$-basis $\omega_1,\ldots,\omega_h$
+of invariant differentials. Let $\lambda_1,\ldots,\lambda_h$ be a
+$\Z$-basis of $\Lambda_B$, also viewed as Betti cycles. For the given
+real logarithm $v$, let $e$ be the relative path from $0$ to $P$
+obtained by projecting the line segment from $0$ to $v$ under the
+exponential map. Define the matrix $\Omega$ and the column $z$ by
+\[
+ \Omega_{ij}=\int_{\lambda_j}\omega_i,\qquad
+ z_i=\int_e\omega_i.
+\]
+The invariant differentials identify $\Lie B(\R)$ with $\R^h$;
+in these coordinates the columns of $\Omega$ are a real basis.
+Thus $\Omega$ is invertible, and the coordinates of $v$ in the
+period basis form the column $u=\Omega^{-1}z$.
+
+By the surjectivity proved above, all the entries of $\Omega$ and $z$
+are rational linear combinations of integrals of the pulled-back
+regular differentials on $C$ along paths with endpoints in $D$ and
+closed paths based at $0$. Removing an algebraic point of $C$ outside $D$, we may represent all such paths on the resulting smooth affine curve. On an affine curve a
+regular differential is a finite sum of forms $f\,dg$ with $f,g$
+in the coordinate ring. The integrals in question therefore belong
+to $\F$. Since $\F$ is a field, so do the entries of $u$.
+\end{proof}
+
+\begin{proposition}\label{prop:logs}
+Assume \textup{(P)}. Let $B$ be a positive-dimensional abelian variety
+over a real number field $K$, and suppose that
+$P\in B(K)\cap B(\R)^0$ generates a Zariski-dense cyclic subgroup of
+$B$. The coordinates of any real logarithm of $P$ in a $\Z$-basis
+of $\Lambda_B$ are algebraically independent over $\Qbar$.
+\end{proposition}
+
+\begin{proof}
+Use the notation of Lemma~\ref{lem:curve} and its proof, with
+$D=\{0,P\}$. The relative Betti homology fits into the exact sequence
+\[
+0\longrightarrow H_1(B(\C),\Q)
+\longrightarrow H_1(B(\C),D;\Q)
+\longrightarrow \Q
+\longrightarrow 0,
+\]
+where $e$ lifts the generator of the last term.
+
+Consider the $1$-motive $M=[\Z\to B]$ given by $1\mapsto P$.
+Its rational Betti realization identifies with the relative
+homology above, and its $2$-adic realization identifies with
+the dual of the corresponding relative \'etale cohomology;
+see \cite[Sections~2.2, 2.4 and~2.7]{Jossen}.
+Write
+\[
+T_2B=\varprojlim_n B[2^n](\Qbar),
+\qquad
+V_2B=T_2B\otimes_{\Z_2}\Q_2.
+\]
+Over the field $K(B[2^\infty])$ obtained by adjoining all
+$2$-power torsion points of $B$, the Galois action on the
+$2$-adic realization of $M$ is given by translations arising
+from the Kummer action on compatible sequences of division
+points of $P$.
+
+By the Kummer theorem of Ribet \cite{Ribet}, in the formulation
+of \cite[Theorem~7.2]{Jossen}, the image of this translation
+action is open in $V_2B'$, where $B'$ is the smallest abelian
+subvariety of $B$ containing a nonzero multiple of $P$;
+see also \cite[Definition~4.3]{Jossen}.
+Our density assumption implies that $B'=B$.
+
+An open subgroup of $V_2B$ is Zariski dense in its underlying
+additive algebraic group. Consequently, the identity component
+of the $2$-adic algebraic monodromy group contains the full
+translation subgroup, acting trivially on absolute homology
+and sending the relative path lift $e$ to $e+w$.
+
+Passing to a finite extension of the field of definition does
+not change the identity component of the algebraic monodromy
+group. Moreover, the translation subgroup is defined over $\Q$
+in Betti coordinates. The descent assertion in \textup{(P)}
+therefore implies that, in the dual homological realization,
+the corresponding complex algebraic group contains every
+translation
+\[
+e\longmapsto e+w,
+\qquad w\in H_1(B(\C),\C).
+\]
+
+By Lemma~\ref{lem:curve}, the dual cohomology is an allowed system
+for \textup{(P)}. Each invariant differential has a relative de Rham
+lift with zero endpoint correction: its restriction to the
+zero-dimensional scheme $D$ vanishes. These lifts are independent
+and may be extended to an algebraic de Rham basis. Extend the real
+period cycles and $e$ to a rational relative homology basis and use
+the dual Betti cohomology basis. The entries of $\Omega$ and $z$
+are entries of the integration matrix, which is the transpose of
+the inverse cohomological comparison in these bases.
+
+For each $t=(t_1,\ldots,t_h)^{\mathsf T}\in\C^h$, the translation
+of the path lift by $\sum_j t_j\lambda_j$ fixes all absolute cycles.
+Its action on the integration matrix fixes $\Omega$ and replaces
+$z$ by $z+\Omega t$. Indeed the dual action on cohomology is given by inverse transposes, so transposing the orbit from \textup{(P)} yields the corresponding right action by homological translations.
+
+
+Suppose $f\in\Qbar[X_1,\ldots,X_h]$ satisfies
+$f(\Omega^{-1}z)=0$. Multiplying by a sufficiently large power of
+$\det\Omega$ turns this equality into a polynomial relation among
+the entries of the inverse comparison. Hypothesis \textup{(P)}
+implies that it persists under every translation just described.
+As $\Omega$ stays invertible, we obtain
+\[
+ f(\Omega^{-1}(z+\Omega t))=f(u+t)=0
+ \qquad(t\in\C^h).
+\]
+It follows that $f$ is the zero polynomial.
+\end{proof}
+
+\section{Rank conditions and Diophantine estimates}\label{sec:linear}
+
+For a rational vector space $V$, write $V_{\R}=V\otimes_{\Q}\R$.
+If $W\subset\operatorname{Mat}_{n,b}(\Q)$ is a rational linear
+space of $n$ by $b$ matrices, a point $U\in W_{\R}$ is called
+algebraically generic over $\Q$ in $W$ if its coordinates in a
+rational basis of $W$ are algebraically independent over $\Q$.
+Equivalently, every nonzero polynomial function on $W$ over $\Q$
+is nonzero at $U$.
+
+\begin{lemma}\label{lem:matrix}
+Let $W\subset\operatorname{Mat}_{n,b}(\Q)$ be a linear subspace
+such that $Wv=\{Dv:D\in W\}=\Q^n$ for every nonzero $v\in\Q^b$.
+Let $U\in W_{\R}$ be algebraically generic over $\Q$ in $W$.
+For $L=[-I_n\ \ U]$, where $I_n$ is the identity matrix, one has
+\[
+ \rank(L|_{V_{\R}})=\min(n,\dim_{\Q}V)
+\]
+for every linear subspace $V$ of $\Q^{n+b}$.
+\end{lemma}
+
+\begin{proof}
+Fix a rational subspace $V$. The maximum rank $r$ of
+$[-I_n\ \ X]|_V$, as $X$ varies over $W$, is attained at some
+$X_0\in W$. Suppose $r<\min(n,\dim_{\Q}V)$. Choose
+$x_1,\ldots,x_r\in V$ whose images under $L_0=[-I_n\ \ X_0]$
+form a basis of $L_0(V)$, and a nonzero $x=(p,v)\in V\cap\ker L_0$,
+with $p\in\Q^n$ and $v\in\Q^b$. Necessarily $v\neq0$.
+For $D\in W$, set $L_t=[-I_n\ \ X_0+tD]$. By maximality of $r$,
+\[
+ L_tx_1\wedge\cdots\wedge L_tx_r\wedge L_tx=0
+\]
+identically in $t$. Differentiating at $t=0$ and using $L_0x=0$
+gives $Dv\in L_0(V)$. The same reasoning applies in the case $r=0$, where the identity reduces to $L_tx=0$. But $Wv=\Q^n$, whereas $L_0(V)$
+has dimension $r<n$, a contradiction.
+
+The maximum rank is thus $\min(n,\dim_{\Q}V)$. A minor witnessing
+that rank is a nonzero polynomial function over $\Q$ on $W$.
+It remains nonzero at $U$, by algebraic genericity.
+\end{proof}
+
+\begin{lemma}\label{lem:estimate}
+Assume \textup{(S)}. Let $L$ be an $n$ by $m$ real matrix with
+entries in $\F$, where $m>n\geq1$, and suppose that
+\begin{equation}\label{eq:rank}
+ \rank(L|_{V_{\R}})=\min(n,\dim_{\Q}V)
+\end{equation}
+for every linear subspace $V$ of $\Q^m$.
+For every $\delta>0$ there exists $c_\delta>0$ such that
+\[
+ \norm{La}\geq c_\delta\norm{a}^{-(m-n)/n-\delta}
+ \qquad(a\in\Z^m\setminus\{0\}).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\rho=(m-n)/n$. Suppose that infinitely many nonzero integer
+vectors satisfy $\norm{La}\leq\norm{a}^{-\rho-\delta}$. Among the
+rational subspaces containing infinitely many of these vectors,
+choose one of minimal dimension $s$, say $V$. Let the columns of
+an integer matrix $D$ form a basis of $V\cap\Z^m$; then $a=Db$
+with $b\in\Z^s$, and $\norm{a}$ and $\norm{b}$ are comparable by
+positive constants depending on $D$.
+
+If $s\leq n$, condition \eqref{eq:rank} makes $LD$ injective,
+so $\norm{LDb}\geq c\norm{b}$ for some $c>0$, which is incompatible
+with infinitely many solutions. If $s>n$, the $n$ rows of $LD$ are
+independent. Complete them to a basis of $s$ linear forms by choosing
+$s-n$ coordinate forms. All these forms have coefficients in $\F$.
+For the vectors under consideration their product in absolute value
+is at most
+\[
+ C\norm{b}^{s-n-n(\rho+\delta)}
+ =C\norm{b}^{s-m-n\delta}.
+\]
+Since $s\leq m$, this is at most $\norm{b}^{-n\delta/2}$ for all
+sufficiently large $\norm{b}$. By \textup{(S)}, these vectors belong
+to finitely many proper rational subspaces of $\Q^s$. Their images
+under $D$ contradict the minimality of $s$.
+
+There are therefore only finitely many exceptions to the asserted
+bound with constant $1$. Condition \eqref{eq:rank}, applied to
+one-dimensional subspaces, excludes nonzero rational vectors in the
+kernel of $L$. Decreasing the constant to accommodate the finitely
+many exceptions proves the lemma.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+We first establish the rank condition for the particular logarithm
+matrix of interest. Here simplicity over the ground field, rather than geometric simplicity, is sufficient.
+
+
+\begin{proposition}\label{prop:tuple}
+Assume \textup{(P)}. Let $A/K$ be as in Theorem~\ref{thm:main},
+with $\ell>0$. Let $P_1,\ldots,P_\ell$ be points of $A(K)$ whose
+images form a basis modulo torsion. There exists a positive integer
+$N$ such that $NP_j\in A(\R)^0$ for all $j$ and the following holds.
+In any fixed integral real period basis, there are real logarithms
+of the $NP_j$ whose coordinate matrix
+$U\in\operatorname{Mat}_{g,\ell}(\R)$ has
+entries in $\F$, and $L=[-I_\ell\ \ U^{\mathsf T}]$ satisfies
+\eqref{eq:rank} with $n=\ell$ and $m=\ell+g$.
+\end{proposition}
+
+\begin{proof}
+Let $B$ be the identity component of the geometric Zariski closure
+of the cyclic subgroup of $A^\ell$ generated by
+$(P_1,\ldots,P_\ell)$. The closure is an algebraic subgroup, and
+Galois invariance shows that $B$ is defined over $K$. Multiplying
+the tuple by a suitable integer $N>0$, first to kill the algebraic
+component group and then to kill the real component group, gives a
+point $P=(NP_1,\ldots,NP_\ell)\in B(K)\cap B(\R)^0$.
+The cyclic subgroup generated by $P$ is Zariski dense in $B$:
+multiplication by $N$ is proper on the original algebraic subgroup,
+and maps it onto $B$ since it kills the component group and is
+surjective on $B$.
+
+Choose an integral real period basis of $A$. The inclusion
+$B\subseteq A^\ell$ identifies
+\[
+ W=H_1(B(\C),\Q)^+
+ \subseteq (H_1(A(\C),\Q)^+)^\ell
+ \simeq\operatorname{Mat}_{g,\ell}(\Q).
+\]
+Here the superscript $+$ denotes the fixed subspace of complex
+conjugation. A real logarithm of $P$ in $\Lie B(\R)$ yields a
+matrix $U\in W_{\R}$. The image of an integral real period basis
+of $B$ is a rational basis of $W$ under the identification above.
+By Lemma~\ref{lem:curve} and Proposition~\ref{prop:logs}, the entries
+of $U$ belong to $\F$ and $U$ is algebraically generic over $\Q$
+in $W$.
+
+For any $b=(b_1,\ldots,b_\ell)^{\mathsf T}\in\Z^\ell\setminus\{0\}$,
+the homomorphism $B\to A$ given by
+$(x_1,\ldots,x_\ell)\mapsto\sum_j b_jx_j$ sends $P$ to a nontorsion
+point, since the $P_j$ are independent modulo torsion. Its image is
+a positive-dimensional abelian subvariety defined over $K$, hence
+all of $A$. The induced map on rational Betti homology is surjective
+(by the analytic description of a surjective homomorphism of complex
+tori). Taking invariants under complex conjugation preserves
+surjectivity by averaging. In the chosen coordinates this proves
+\begin{equation}\label{eq:evaluation}
+ Wb=\Q^g\qquad(b\in\Q^\ell\setminus\{0\}),
+\end{equation}
+where rational $b$ follow by clearing denominators.
+
+Let $W^{\mathsf T}=\{X^{\mathsf T}:X\in W\}$. For nonzero
+$q\in\Q^g$ we have $W^{\mathsf T}q=\Q^\ell$. Otherwise a nonzero
+$b\in\Q^\ell$ would annihilate $W^{\mathsf T}q$, giving
+$q^{\mathsf T}Xb=0$ for every $X\in W$, contrary to
+\eqref{eq:evaluation}. Since transposition preserves algebraic
+genericity, Lemma~\ref{lem:matrix} applied to $W^{\mathsf T}$ gives
+the asserted rank condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\ell=0$, take $\gamma=0$. Since $\widehat h(0)=0$ and
+$\dist(\zeta,0)$ is uniformly bounded on the compact group
+$A(\R)^0$, the desired estimate holds for all sufficiently
+large $H$.
+Suppose $\ell>0$, and choose $N$ and $U$ as in
+Proposition~\ref{prop:tuple}. For any $\delta>0$, Lemma~\ref{lem:estimate}
+applied to $L=[-I_\ell\ \ U^{\mathsf T}]$ gives
+\[
+ \norm{U^{\mathsf T}q-p}\geq
+ c_\delta\norm{(p,q)}^{-g/\ell-\delta}
+ \qquad ((p,q)\in(\Z^\ell\times\Z^g)\setminus\{(0,0)\}).
+\]
+Given $q\in\Z^g\setminus\{0\}$, choose the coordinates of $p$
+to be nearest integers to the corresponding coordinates of
+$U^{\mathsf T}q$. There is a constant $C_U\geq1$ such that
+$\norm{(p,q)}\leq C_U\norm{q}$. Thus there is $c'_{\delta}>0$
+for which
+\begin{equation}\label{eq:dual}
+ \max_{1\leq j\leq\ell}\nearest{(U^{\mathsf T}q)_j}
+ \geq c'_{\delta}\norm{q}^{-g/\ell-\delta}
+ \qquad(0\neq q\in\Z^g).
+\end{equation}
+
+Choose $\delta>0$ small enough that
+$\theta=(g/\ell+\delta)^{-1}>\ell/g-2\varepsilon$.
+A nonzero real linear form on $\Lie A(\R)$ integral on the real
+period lattice is represented in period coordinates by a nonzero
+$q\in\Z^g$. If $y_j$ are the real logarithms used to construct $U$,
+its values on $y_j$ are $(U^{\mathsf T}q)_j$. Therefore
+\eqref{eq:dual} is precisely condition (iii) in
+\cite[Lemma~5.1]{W99}, with exponent $\theta$.
+The implication (iii)$\Rightarrow$(i) of that lemma supplies a constant
+$C_1>0$ such that for every integer $T\geq1$ and every
+$\zeta\in A(\R)^0$ there are integers $s_1,\ldots,s_\ell$ with
+$\norm{s}\leq T$ and
+\[
+ \dist\Bigl(\zeta,\sum_{j=1}^{\ell}s_jNP_j\Bigr)
+ \leq C_1 T^{-\theta}.
+\]
+The constant is uniform in $\zeta$ and $T$. Since the canonical
+height is a quadratic form on this finitely generated subgroup,
+there exists $C_2\geq1$ such that
+$\widehat h(\sum_j s_jNP_j)\leq C_2\norm{s}^2$.
+For sufficiently large $H$, take $T=\lfloor(H/C_2)^{1/2}\rfloor$.
+Then $\gamma=\sum_j s_jNP_j$ belongs to $A(K)\cap A(\R)^0$ and has
+height at most $H$. Moreover,
+\[
+ \dist(\zeta,\gamma)\leq C_3 H^{-\theta/2}
+ \leq H^{-\ell/(2g)+\varepsilon}
+\]
+for all sufficiently large $H$, because $\theta/2>\ell/(2g)-\varepsilon$.
+The threshold is independent of $\zeta$.
+\end{proof}
+
+\subsection{The elliptic-curve case}
+
+The period orbit statement can be omitted in dimension one.
+
+\begin{theorem}\label{thm:elliptic}
+Under \textup{(S)} alone, the conclusion of Theorem~\ref{thm:main}
+holds for every elliptic curve over a real number field.
+\end{theorem}
+
+\begin{proof}
+The zero-rank case is as before. Otherwise multiply a Mordell--Weil
+basis by a common positive integer so that all its points belong
+to the identity component. Fix a generator $\lambda$ of the real period lattice of the
+elliptic curve and choose real logarithms $u_j\lambda$ of these
+points, with $u_j\in\R$. Lemma~\ref{lem:curve} gives $u_j\in\F$.
+The numbers $1,u_1,\ldots,u_\ell$ are linearly independent over $\Q$:
+a rational relation, after clearing denominators and exponentiating,
+would contradict independence of the points modulo torsion.
+
+The matrix $L=[-I_\ell\ \ (u_1,\ldots,u_\ell)^{\mathsf T}]$
+has kernel spanned by $(u_1,\ldots,u_\ell,1)^{\mathsf T}$.
+No proper rational subspace of $\Q^{\ell+1}$ contains this vector
+in its real span, by the stated linear independence. Hence $L$
+is injective on the real span of each proper rational subspace and
+has rank $\ell$ on the whole space. This is condition \eqref{eq:rank}.
+The proof of Theorem~\ref{thm:main} from Lemma~\ref{lem:estimate}
+onward applies with $g=1$, without using \textup{(P)}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABRS}
+M. Aka, E. Breuillard, L. Rosenzweig, and N. de Saxc\'e,
+\emph{Diophantine approximation on matrices and Lie groups},
+Geom. Funct. Anal. \textbf{28} (2018), 1--57.
+
+\bibitem{Bertolin}
+C. Bertolin,
+\emph{P\'eriodes de 1-motifs et transcendance},
+J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{CTSSD}
+J.-L. Colliot-Th\'el\`ene, A. N. Skorobogatov, and P. Swinnerton-Dyer,
+\emph{Double fibres and double covers: paucity of rational points},
+Acta Arith. \textbf{79} (1997), 113--135.
+
+\bibitem{FLMS}
+L. Fishman, D. Lambert, K. Merrill, and D. Simmons,
+\emph{Diophantine approximation on abelian varieties; a conjecture of M. Waldschmidt},
+preprint, 2025, \href{https://arxiv.org/abs/2506.19060}{arXiv:2506.19060}.
+
+\bibitem{HS}
+M. Hindry and J. H. Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics, vol. 201, Springer, New York, 2000.
+
+\bibitem{Jossen}
+P. Jossen,
+\emph{On the Mumford--Tate conjecture for 1-motives},
+Invent. Math. \textbf{195} (2014), 393--439.
+
+\bibitem{Mazur}
+B. Mazur,
+\emph{The topology of rational points},
+Experiment. Math. \textbf{1} (1992), 35--45.
+
+\bibitem{OAIperiod}
+OpenAI,
+\emph{Monodromy and algebraic relations among periods},
+preprint, December 9, 2026,
+\repo{preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex}{source},
+\repo{lean/docs/382.md}{formalization scope}.
+
+\bibitem{OAIsubspace}
+OpenAI,
+\emph{Subspace theorem for curve periods},
+Lean source, December 2026,
+\repo{lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{\texttt{CurvePeriods.integer\_subspace}},
+\repo{lean/docs/382.md}{formalization scope}.
+
+\bibitem{Ribet}
+K. A. Ribet,
+\emph{Kummer theory on extensions of abelian varieties by tori},
+Duke Math. J. \textbf{46} (1979), 745--761.
+
+\bibitem{Schmidt}
+W. M. Schmidt,
+\emph{Linear forms with algebraic coefficients. I},
+J. Number Theory \textbf{3} (1971), 253--277.
+
+\bibitem{W99}
+M. Waldschmidt,
+\emph{Density measure of rational points on abelian varieties},
+Nagoya Math. J. \textbf{155} (1999), 27--53.
+
+\bibitem{W04}
+M. Waldschmidt,
+\emph{Open Diophantine problems},
+Mosc. Math. J. \textbf{4} (2004), 245--305.
+
+\end{thebibliography}
+
+\end{document}

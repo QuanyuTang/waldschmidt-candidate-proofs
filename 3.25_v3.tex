@@ -1,0 +1,1212 @@
+\documentclass[a4paper,reqno,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xurl,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+
+
+
+
+
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\HH}{\mathbb H}
+
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\SL}{SL}
+
+\title[Modular values and Bertrand's conjectures]
+{Modular values, logarithms, and Bertrand's conjectures}
+
+\author[Q.~Tang]{Quanyu Tang}
+\address{School of Mathematical Sciences, University of Science and Technology of China, Hefei 230026, P. R. China}
+\email{tangquanyu827@gmail.com}
+
+\author[L.~Wu]{Lei Wu}
+\address{School of Mathematics, Sichuan University, Chengdu 610064, P. R. China}
+\email{leiwu0829@163.com}
+
+\author[S.~Xu]{Shenhao Xu}
+\address{Technical College for the Deaf, Tianjin University of Technology, Tianjin, P. R. China}
+\email{shenhaoxu7172@stud.tjut.edu.cn}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\HH$ be the upper half-plane, let $j$ denote the classical
+modular invariant, and write
+\[
+ q=e^{2\pi i\tau},\qquad
+ J(q)=j(\tau)=q^{-1}+744+196884q+\cdots,
+ \qquad D=q\frac{d}{dq}.
+\]
+We fix the algebraic closure $\Qbar$ of $\Q$ in $\C$.
+Throughout the paper an algebraic argument of $J$ means an
+element $q\in\Qbar$ with $0<|q|<1$.
+
+The arithmetic of modular values at algebraic arguments
+has its origins in transcendence questions posed by Mahler
+in the complex setting and by Manin in the $p$-adic setting.
+Bertrand's work on Eisenstein series and Tate curves
+\cite{Bertrand76,Bertrand78}
+provided early results in this direction.
+Barr\'e-Sirieix, Diaz, Gramain and Philibert
+\cite[Theorem~(i)]{BDGP}
+proved that $J(q)$ is transcendental at every algebraic
+argument.
+Nesterenko's theorem
+\cite[Theorem~1 and Corollary~2]{Nesterenko}
+subsequently established the algebraic independence of
+$J(q),DJ(q),D^2J(q)$ at such an argument.
+Equivalently, the values of the normalized Eisenstein
+series of weights $2,4,6$ are algebraically independent,
+by the classical differential identities of Ramanujan
+\cite[Section~7, equation~(30)]{Ramanujan}.
+We refer to Waldschmidt's Bourbaki exposition
+\cite{Waldschmidt97} for the development of these results.
+
+A natural question is whether algebraic independence
+persists when several algebraic arguments are considered
+simultaneously.
+Bertrand formulated two conjectures in this direction
+\cite[Section~5, Conjectures~1 and~2]{Bertrand97}.
+Their connections with the four exponentials conjecture
+were studied by Diaz \cite[Sections~I--II]{Diaz97};
+see also \cite{Diaz00} for the relation between the
+elliptic and modular formulations of transcendence
+problems.
+We recall the two conjectures as recorded in
+\cite[Conjectures~3.24 and~3.25]{Waldschmidt04};
+see also \cite[Chapter~1, Section~4 and Chapter~2,
+Section~4]{NP} for further background.
+Two nonzero complex numbers $q,q'$ are called multiplicatively
+dependent if
+$q^a(q')^b=1$ for some
+$(a,b)\in\Z^2\setminus\{(0,0)\}$.
+
+\begin{conjecture}\label{conj:derivatives}
+Let $n\geq2$ and let $q_1,\ldots,q_n$ be algebraic arguments.
+If the $3n$ numbers $D^mJ(q_i)$,
+$1\leq i\leq n$, $0\leq m\leq2$, are algebraically
+dependent over $\Q$, then there exist distinct indices
+$i,j$ such that $q_i$ and $q_j$ are multiplicatively
+dependent.
+\end{conjecture}
+
+For $s\geq1$, let $\Phi_s(X,Y)\in\Z[X,Y]$ denote the classical
+modular polynomial for cyclic isogenies of degree $s$, with
+$\Phi_1(X,Y)=X-Y$.
+
+\begin{conjecture}\label{conj:values}
+Let $q_1,q_2$ be algebraic arguments.
+If an irreducible polynomial $P\in\Q[X,Y]$ satisfies
+\[
+ P(J(q_1),J(q_2))=0,
+\]
+then $q_1,q_2$ are multiplicatively dependent and
+$P=c\Phi_s$ for some $s\geq1$ and $c\in\Q^\times$.
+\end{conjecture}
+
+In this note we deduce both conjectures from the
+finite-precision comparison theorem stated in
+\cite[Theorem~7.6(ii)]{OpenAI}.
+We take this result as our starting point and do not
+reproduce its proof here.
+
+
+The relation between period conjectures and the
+transcendence of modular values has a substantial history.
+In particular, Bertolin
+\cite[Theorem~1.2]{Bertolin} established the equivalence
+between the generalized Grothendieck period conjecture
+for a class of $1$-motives and an elliptico-toric
+transcendence conjecture, and formulated a related modular
+conjecture in \cite[Remark~1.4(2)]{Bertolin}.
+The period inequality underlying our main result is
+consistent with this framework and can also be deduced
+from the corresponding generalized period conjecture.
+
+Our contribution is to obtain the required period
+inequality from the stated finite-precision comparison
+theorem by imposing algebraic equations that locally
+isolate a point on a comparison graph.
+The gap conclusion of the same theorem also yields a
+quantitative refinement.
+
+For an algebraic argument put
+\[
+ \mathcal J(q)=(J(q),DJ(q),D^2J(q)),\qquad
+ \theta=2\pi i.
+\]
+Multiplicative dependence is an equivalence relation on the set
+of algebraic arguments: if $z,z'$ are logarithms of $q,q'$,
+respectively, it is equivalent to the nonzero classes of $z,z'$
+spanning the same rational line in $\C/\Q\theta$.
+In fact, one can exponentiate a rational linear relation after
+clearing its denominators, and the converse follows from the
+kernel of the exponential map.
+The classes are nonzero since $\Re z,\Re z'<0$.
+
+\begin{theorem}\label{thm:main}
+Assume the comparison theorem of
+\cite[Theorem~7.6(ii)]{OpenAI}.
+Let $q_1,\ldots,q_n$ be algebraic arguments, where $n\geq1$,
+and let $I\subseteq\{1,\ldots,n\}$ contain exactly one
+index from each multiplicative dependence class.
+Choose logarithms $z_i$ of $q_i$ and any finite list of logarithms
+$\ell_1,\ldots,\ell_b$ of nonzero algebraic numbers.
+Let $\theta,L_1,\ldots,L_r$ be any rational basis of the span of
+\[
+ \theta,z_1,\ldots,z_n,\ell_1,\ldots,\ell_b
+\]
+containing $\theta$.
+Then the indexed tuple
+\[
+ v=(\theta,L_1,\ldots,L_r,\mathcal J(q_h):h\in I)
+\]
+is algebraically independent over $\Qbar$.
+
+Writing $k=|I|$,
+$F=\Qbar(\theta,L_1,\ldots,L_r)$, and
+\[
+ K=\Qbar(\mathcal J(q_i):1\leq i\leq n),
+\]
+and writing $FK$ for the compositum of $F$ and $K$ in $\C$,
+we have
+\[
+ \trdeg_{\Qbar}K=3k,\qquad
+ \trdeg_{\Qbar}FK=1+r+3k,\qquad
+ \trdeg_F FK=3k.
+\]
+\end{theorem}
+
+The distinction between pairwise and joint multiplicative
+independence is essential.
+For example, for the arguments $1/2,1/4,1/3,1/6$ there are
+three multiplicative dependence classes, whereas the logarithms
+span a space of dimension two modulo $\Q\theta$.
+With no additional logarithms, Theorem~\ref{thm:main} gives
+transcendence degrees $9$ and $12$ for the modular field and
+its compositum with the logarithmic field, respectively.
+
+\begin{corollary}\label{cor:bertrand}
+Under the hypothesis of Theorem~\ref{thm:main},
+Conjectures~\ref{conj:derivatives} and~\ref{conj:values} hold.
+\end{corollary}
+
+The proof has two parts.
+First, for each representative argument we use an elliptic curve
+whose lattice is generated by $1$ and $z_i/\theta$.
+The first row of its period matrix, together with a constant
+Kummer system, determines the lattice locally by algebraic
+equations.
+The comparison theorem therefore bounds the transcendence
+degree from below by the dimension of a mixed Mumford--Tate
+group.
+Second, the classical modular equations and their first two
+derivatives account for the algebraic dependence within each
+class.
+Figure~\ref{fig:dependencies} summarizes the dependencies.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 10mm,
+  every node/.style={
+    draw,
+    rounded corners=2pt,
+    align=center,
+    font=\small,
+    inner sep=4pt,
+    text width=36mm
+  },
+  >={Stealth[length=2mm]}
+]
+  \node (a)
+  {Comparison theorem\\
+   \cite[Theorem~7.6(ii)]{OpenAI}};
+
+  \node[below=of a] (b)
+  {Isolated graph points\\
+   Lemma~\ref{lem:isolation}};
+
+  \node[right=of b] (c)
+  {Kummer systems\\
+   Lemma~\ref{lem:kummer}};
+
+  \node[below=of b] (d)
+  {Elliptic periods\\
+   Proposition~\ref{prop:independence}};
+
+  \node[right=of d] (e)
+  {Modular equations\\
+   Lemma~\ref{lem:transfer}};
+
+  \node[below=of d, xshift=25mm] (f)
+  {Main theorem\\
+   Theorem~\ref{thm:main}};
+
+  \node[below=of f] (g)
+  {Bertrand's conjectures\\
+   Corollary~\ref{cor:bertrand}};
+
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+  \draw[->] (b) -- (d);
+  \draw[->] (c.south west) -- (d.north east);
+  \draw[->] (d) -- (f);
+  \draw[->] (e) -- (f);
+  \draw[->] (f) -- (g);
+\end{tikzpicture}
+\caption{Logical dependencies in the proof of the main theorem.}
+\label{fig:dependencies}
+\end{figure}
+
+Section~\ref{sec:comparison} derives the period inequality
+used here.
+Section~\ref{sec:periods} computes the relevant groups and
+applies the inequality to elliptic periods.
+Section~\ref{sec:relations} proves the main theorem,
+identifies the relations between different arguments and
+establishes the two conjectures; Corollary~\ref{cor:ideal}
+describes the ideal of relations across different classes.
+Section~\ref{sec:quantitative} gives a quantitative refinement
+in Proposition~\ref{prop:quantitative}.
+
+
+\subsection*{Lean formalization}
+xxxxxxxx
+
+
+\subsection*{Statement on AI usage}
+The authors acknowledge the use of AI tools for
+exploratory discussions and language refinement
+during the preparation of this work. ChatGPT assisted
+in developing certain technical arguments in the
+proof of the main theorem. Codex and Doubao assisted with the Lean~4 formalization of the main theorem of this paper.
+
+
+
+\section{Isolated points on comparison graphs}
+\label{sec:comparison}
+
+We first isolate the consequence of
+\cite[Theorem~7.6(ii)]{OpenAI}
+that will be used throughout.
+In the terminology of that paper, a path-geometric system
+is a compatible Betti, de Rham and arithmetic system admitting,
+on a dense open after a finite \'etale cover, a presentation
+as a subquotient of finite sums of the top cohomology of smooth
+affine families with the specified coefficient systems and Tate
+twists; see \cite[Definition~6.7]{OpenAI}.
+We use only the unit coefficient system $\Q(0)$.
+The systems below have such presentations.
+
+Fix a path-geometric system $V$ on a smooth algebraic
+variety $S$ over $\Qbar$.
+We work after taking level and adjoining a separate Tate
+summand, as required in \cite[Sections~6.2 and~7.6]{OpenAI}.
+Choose one of the sector markings and the corresponding
+algebraic affine frame charts of that paper.
+
+In the chosen algebraic de Rham frame and flat Betti
+marking, write $c(x)$ for the comparison matrix.
+We may also include finitely many auxiliary coordinates
+$w$, which are unrestricted by the comparison graph itself.
+A point of the graph is thus a tuple
+$p=(x,c(x),w)$, with the inverse matrix coordinates and
+the necessary boundary inverses included in the affine
+chart.
+
+Write $\Qbar(p)$ for the field generated over $\Qbar$
+by the coordinates of $p$.
+Let $\MT(V_x)$ denote the Mumford--Tate group of the
+fiber $V_x$, namely, the Tannakian fundamental group of
+the category of rational mixed Hodge structures generated
+by $V_x$, with respect to the underlying rational vector
+space functor; see \cite[Section~2.3]{Jossen}.
+
+\begin{lemma}\label{lem:isolation}
+Assume \cite[Theorem~7.6(ii)]{OpenAI}.
+Suppose that a fixed point $p=(x,c(x),w)$ is an isolated point
+of the intersection of the local comparison graph with the
+common zero set of finitely many polynomials over $\Qbar$.
+Then
+\[
+ \trdeg_{\Qbar}\Qbar(p)\geq\dim\MT(V_x).
+\]
+Moreover, in setting~$\mathrm{U}$ of \cite{OpenAI},
+at every positive infinite scale $u$ and precision exponent
+$g=1$, the point $p$ itself has gap in the sense of that paper.
+\end{lemma}
+
+\begin{proof}
+We recall the definitions needed for the application.
+Work in a countably saturated elementary enlargement of the
+ordinary complex analytic and algebraic data.
+At an infinite scale $u$, an algebraic list is low if its length,
+polynomial degrees, common coefficient field degree and
+absolute logarithmic heights are all at most $u^{o(1)}$
+(meaning bounded by $u^\varepsilon$ for every standard
+$\varepsilon>0$).
+At precision $g=1$, a number is moderate if its $\log^+$ modulus
+is at most $u^{1+o(1)}$ (with $\log^+0=0$);
+a number is negligible if it is zero or its modulus is at most
+$\exp(-u^{1+\delta})$ for some standard $\delta>0$.
+Two moderate tuples have the same residue if their coordinate
+differences are negligible.
+A representative has gap if every low polynomial taking a
+negligible value at it vanishes there.
+The exact low locus of a point is the smallest relatively
+closed low algebraic subvariety of the ambient chart
+containing that point.
+Its existence and uniqueness are established in
+\cite[Lemma~7.3]{OpenAI}.
+The residue low locus is the common exact low locus of
+representatives of the residue having gap; its low equations
+are precisely those taking negligible values on the residue.
+See \cite[Sections~7.1, 7.4 and~7.5]{OpenAI}.
+
+The fixed point $p$ is moderate.
+Let $Y$ be its residue low locus and $X$ that of its base
+coordinate $x$.
+By the comparison theorem there is a point $p'$ on the graph,
+in the continued marking, having the same residue as $p$
+and having gap.
+Each of the fixed polynomials in the hypothesis is low;
+its value at $p'$ is negligible and hence zero.
+Since $p'$ is infinitesimally close to $p$, local isolation,
+by transfer, implies $p'=p$.
+In particular $p$ has gap.
+
+Since $p$ has gap, Lemma~7.5 of \cite{OpenAI} identifies
+$Y$ with the exact low locus of $p$. Its base subtuple $x$
+also has gap, and $X$ is the exact low locus of $x$.
+
+Let $Z$ and $Z_0$ be the Zariski loci over $\Qbar$ of the
+ordinary points $p$ and $x$, respectively, in the chosen
+algebraic charts.
+
+We claim that $Y$ and $X$ are the internal extensions of
+$Z$ and $Z_0$, respectively. Indeed, the defining ideals of
+$Z$ and $Z_0$ have fixed finite generating sets over
+$\Qbar$, whose elements are low at every infinite scale.
+Conversely, by transfer, every internal polynomial over
+the enlarged field of algebraic numbers that vanishes at
+$p$ belongs to the internal extension of the defining
+ideal of $Z$. The same argument applies to $x$ and $Z_0$.
+The assertion follows from the characterization of exact
+low loci in \cite[Lemma~7.3]{OpenAI}.
+
+The point $x$ belongs to the smooth locus of $Z_0$,
+since it is Zariski generic over $\Qbar$ in $Z_0$,
+and hence belongs to the smooth locus of $X$ by transfer.
+In each of the fixed tensor constructions of
+\cite[Lemma~6.1]{OpenAI}, the generic Hodge vectors
+on the ordinary marked smooth germ of $Z_0$ at $x$
+are precisely the rational vectors that are Hodge
+throughout that germ; see
+\cite[Section~6.1]{OpenAI}.
+This characterization transfers to the corresponding
+internal germ of $X$. In particular, every generic Hodge
+vector on $X$ belongs to the internal extension of the
+rational Hodge subspace at $x$. Taking pointwise
+stabilizers in these tensor constructions gives
+\[
+ \MT(V_x)\subseteq M_X
+\]
+after extension of scalars to the enlarged field.
+
+The submersion assertion of the comparison theorem
+therefore gives
+\[
+ \dim Y\geq\dim M_X\geq\dim\MT(V_x).
+\]
+Since dimension is preserved under extension of
+algebraically closed fields, we obtain
+\[
+ \trdeg_{\Qbar}\Qbar(p)
+ =\dim Z
+ =\dim Y
+ \geq\dim\MT(V_x).
+\]
+This completes the proof.
+\end{proof}
+
+
+\section{Kummer systems and elliptic periods}
+\label{sec:periods}
+
+\subsection{Logarithms of algebraic numbers}
+We write $\Gm$ and $\Ga$ for the multiplicative and
+additive algebraic groups, respectively.
+Let $\theta,L_1,\ldots,L_r$ be rationally independent,
+where each $L_a$ is a logarithm of a nonzero algebraic number
+$\alpha_a$.
+In particular, none of the $\alpha_a$ is a root of unity.
+Use the constant Kummer path systems from $1$ to $\alpha_a$,
+and identify their Tate subobjects by taking the quotient of
+their direct sum by the differences of these subobjects.
+The resulting mixed Hodge structure $V_{\log}$ is an extension
+\[
+ 0\longrightarrow\Q(1)
+ \longrightarrow V_{\log}
+ \longrightarrow\Q(0)^r
+ \longrightarrow0.
+\]
+In the path convention, the comparison matrix and Hodge
+filtration are described by
+\[
+ C_{\log}=
+ \begin{pmatrix}
+ \theta&L\\
+ 0&I_r
+ \end{pmatrix},
+ \qquad
+ F^0(V_{\log})_{\C}
+ =\ker(\theta,L_1,\ldots,L_r).
+\]
+Here $L=(L_1,\ldots,L_r)$ is a row vector, $I_r$ is the
+identity matrix of size $r$, $\Q(m)$ denotes the Tate
+structure of weight $-2m$, and $F^\bullet$ is the decreasing
+Hodge filtration in Betti coordinates.
+
+These systems admit path-geometric presentations by means
+of the smooth affine suspension described in
+\cite[Section~10.1]{OpenAI}.
+More precisely, for $\alpha\neq0,1$, consider the smooth
+affine surface
+\[
+ X_\alpha=\{(x,y,z):xy=(z-1)(z-\alpha),\ z\neq0\}.
+\]
+There is an isomorphism
+\[
+ H^2(X_\alpha)(1)
+ \simeq H^1(\Gm,\{1,\alpha\})
+\]
+compatible with the Betti, de Rham and arithmetic
+realizations.
+
+Indeed, let $D_x$ and $D_y$ be the divisors on $X_\alpha$
+defined by $x=0$ and $y=0$, respectively.
+Each is a disjoint union of two affine lines, and they
+meet transversely at two points.
+The long exact sequence of the pair gives
+\[
+ H^2(X_\alpha,D_y)\simeq H^2(X_\alpha).
+\]
+By purity and the relative Gysin sequence, removing
+$D_x$ from the pair does not change its cohomology:
+the relevant support terms are the cohomology groups
+of two affine lines relative to their origins, which
+vanish.
+The remaining pair is isomorphic to
+\[
+ \bigl(\Gm\times\Gm,\,
+       \Gm\times\{1,\alpha\}\bigr).
+\]
+The relative K\"unneth formula consequently gives
+\[
+ H^2(X_\alpha)
+ \simeq \Q(-1)\otimes H^1(\Gm,\{1,\alpha\}).
+\]
+
+The relative cohomology has determinant $\Q(-1)$.
+Thus its dual, which is the Kummer path system, is
+isomorphic to its Tate twist by $(1)$ and hence to
+$H^2(X_\alpha)(2)$.
+Taking direct sums and the quotient identifying the Tate
+lines preserves path-geometricity by
+\cite[Definition~6.7]{OpenAI}.
+
+For $r=0$ we simply take $V_{\log}=\Q(1)$.
+
+\begin{lemma}\label{lem:kummer}
+The Mumford--Tate group of $V_{\log}$ has dimension $r+1$.
+Assuming \cite[Theorem~7.6(ii)]{OpenAI}, the numbers
+$\theta,L_1,\ldots,L_r$ are algebraically independent over
+$\Qbar$.
+\end{lemma}
+
+\begin{proof}
+In the indicated Betti basis the group is contained in the
+group of matrices
+\[
+ \begin{pmatrix}
+ t&v\\
+ 0&I_r
+ \end{pmatrix},
+ \qquad t\in\Gm,\quad v\in\Ga^r.
+\]
+It surjects onto the Tate group $\Gm$.
+The kernel of this map is a rational vector subgroup of
+$\Ga^r$.
+If it were proper, some nonzero
+\[
+ \beta=(\beta_1,\ldots,\beta_r)^{\mathsf t}\in\Q^r
+\]
+would annihilate it.
+Pull back the extension along
+$\Q(0)\to\Q(0)^r$, $1\mapsto\beta$.
+On the resulting two-dimensional structure the kernel acts
+trivially.
+Its representation factors through the reductive group $\Gm$
+and hence splits in the category of mixed Hodge structures.
+A rational Hodge lift of $1$ would have coordinates
+$(c,\beta)$ with $c\in\Q$ and would lie in
+$F^0(V_{\log})_{\C}$.
+This gives
+\[
+ c\theta+\sum_{a=1}^r\beta_aL_a=0,
+\]
+contrary to rational independence.
+The kernel is therefore all of $\Ga^r$, proving the dimension
+formula. This dimension formula is also a special case of
+\cite[Proposition~3.4]{Bertolin}.
+
+Apply Lemma~\ref{lem:isolation} to the constant system over
+a point, including a Tate summand.
+Its comparison graph in the fixed frames is a single point,
+whose coordinates generate a field algebraic over
+$\Qbar(\theta,L_1,\ldots,L_r)$
+(indeed the displayed entries suffice in the given frames).
+The lemma gives transcendence degree at least $r+1$.
+This is the number of displayed generators.
+\end{proof}
+
+
+\subsection{The elliptic family and its comparison matrix}
+
+\begin{proposition}\label{prop:independence}
+Assume the comparison theorem of
+\cite[Theorem~7.6(ii)]{OpenAI}.
+Let $q_1,\ldots,q_k$ be pairwise multiplicatively independent
+algebraic arguments.
+Let $\theta,L_1,\ldots,L_r$ be rationally independent logarithms
+of nonzero algebraic numbers, including $\theta$, whose rational
+span contains a logarithm $z_i$ of each $q_i$.
+Then
+\[
+ \theta,L_1,\ldots,L_r,\mathcal J(q_i)
+ \quad(1\leq i\leq k)
+\]
+are algebraically independent over $\Qbar$.
+\end{proposition}
+
+\begin{proof}
+Put $\tau_i=z_i/\theta\in\HH$.
+By Lemma~\ref{lem:kummer}, any rationally independent tuple
+of linear combinations of $\theta,L_1,\ldots,L_r$
+is algebraically independent.
+The pairs $(\theta,z_i)$ are rationally independent since
+$\Re z_i<0$, and the triples $(\theta,z_i,z_j)$ for $i\neq j$
+are rationally independent by multiplicative independence.
+Thus $\tau_i$ is transcendental.
+If
+\[
+ \tau_j=\frac{a\tau_i+b}{c\tau_i+d}
+\]
+for rational $a,b,c,d$ with $ad-bc\neq0$, then
+\[
+ c z_i z_j+d\theta z_j-a\theta z_i-b\theta^2=0,
+\]
+a nonzero polynomial relation, which is impossible.
+Consequently the elliptic curves
+\[
+ \mathcal E_i=\C/(\Z+\Z\tau_i)
+\]
+have no complex multiplication and are pairwise nonisogenous.
+
+Consider the product of the Weierstrass families
+\[
+ y^2=4x^3-g_2x-g_3
+\]
+over $g_2^3-27g_3^2\neq0$, and pass to the finite \'etale
+level cover required for the comparison theorem.
+Use the direct sum of the rational first homologies,
+the constant Kummer system $V_{\log}$, and the Tate
+structure $\Q(1)$.
+
+The first homology systems are path-geometric:
+removing the origin from an elliptic curve does not change
+its first cohomology, by the Gysin sequence (the class of
+the removed point generates the second cohomology), and
+its first homology is isomorphic to its first cohomology
+twisted by $(1)$ by duality.
+The punctured Weierstrass family is smooth and affine of
+relative dimension one. Its smooth projective Weierstrass
+completion, with the section at infinity as boundary,
+gives a relative simple normal crossings compactification
+over the entire locus $g_2^3-27g_3^2\ne0$.
+Together with the construction of $V_{\log}$ this gives
+the required path-geometric presentations at the points
+under consideration.
+
+At the point corresponding to the lattices $\Z+\Z\tau_i$,
+use the de Rham homology frame dual to the cohomology classes
+of $dx/y$ and $-x\,dx/y$.
+These are a basis: their period matrix is invertible by the
+Legendre relation.
+In the Betti basis corresponding to the periods $1,\tau_i$,
+the matrices are
+\[
+ C_i=
+ \begin{pmatrix}
+ 1&\tau_i\\
+ \eta_{1i}&\eta_{2i}
+ \end{pmatrix},
+ \qquad
+ \eta_{2i}=\tau_i\eta_{1i}-\theta,
+\]
+where $\eta_{1i}$ and $\eta_{2i}$ are the quasi-periods of
+the Weierstrass zeta function $\zeta_{\Lambda_i}$ associated
+with the lattice $\Lambda_i=\Z+\Z\tau_i$, defined by
+\[
+ \zeta_{\Lambda_i}(w+1)-\zeta_{\Lambda_i}(w)=\eta_{1i},
+ \qquad
+ \zeta_{\Lambda_i}(w+\tau_i)-\zeta_{\Lambda_i}(w)=\eta_{2i}.
+\]
+The displayed relation between them is the Legendre
+relation; see \cite[Section~1.1]{Diaz00}.
+The entries follow by integrating $dz$ and $-\wp(z)\,dz$
+under uniformization.
+The constant Kummer and Tate matrices are $C_{\log}$
+and $(\theta)$.
+Changes to the sector markings of the comparison theorem
+are rational on the Betti side and algebraic over $\Qbar$
+on the de Rham side; we may clear the fixed nonvanishing
+denominators when imposing algebraic equations.
+
+Write
+\[
+ z_i=b_i\theta+\sum_a m_{ia}L_a,
+ \qquad b_i,m_{ia}\in\Q.
+\]
+In the algebraic frame space, let $t$ denote the Tate
+coordinate, let $l_a$ denote the Kummer logarithm
+coordinates, and let $C_{i,uv}$ denote the entries of
+the elliptic matrix coordinates.
+Impose the equations
+\begin{equation}\label{eq:periodconstraints}
+ C_{i,11}=1,\qquad
+ t C_{i,12}=b_i t+\sum_{a=1}^r m_{ia}l_a
+ \quad(1\leq i\leq k).
+\end{equation}
+On the genuine comparison graph, $t=\theta$ and $l_a=L_a$
+are constant.
+Equations~\eqref{eq:periodconstraints} therefore force the two
+actual periods of the invariant differential to be $1,\tau_i$.
+These periods determine the entire lattice, including its scale,
+and hence its Weierstrass invariants.
+The finite \'etale lift is unique locally and all the remaining
+comparison entries are fixed.
+Thus the comparison point $p$ is locally isolated as required
+in Lemma~\ref{lem:isolation}.
+
+We compute the dimension of the Mumford--Tate group $G$
+of the fiber.
+By \cite[Section~2, Proposition]{Imai}, the Hodge group of the product
+of these nonisogenous, non-CM elliptic curves is the product
+of $k$ copies of $\SL_2$.
+Its Mumford--Tate group, with the Tate structure included,
+has dimension $1+3k$: the weight character adds one common
+determinant character.
+
+The group $G$ projects onto this pure group and onto
+$\MT(V_{\log})$.
+Its unipotent radical maps trivially to the pure group.
+It maps onto the translation subgroup $\Ga^r$ of
+$\MT(V_{\log})$, since the quotient of $\MT(V_{\log})$
+by the image of the unipotent radical is a quotient of the
+reductive group obtained from $G$ by dividing out its
+unipotent radical, and is therefore reductive.
+Conversely the kernel of the projection onto the pure
+group embeds in $\Ga^r$, since the total representation
+is a direct sum and the Tate character is fixed by the
+pure projection.
+Hence
+\[
+ \dim G=1+r+3k.
+\]
+This computation also follows from
+\cite[Corollary~5.5]{Bertolin}, applied to the corresponding
+$1$-motive with trivial elliptic components in the map
+from its lattice to the semiabelian variety.
+Lemma~\ref{lem:isolation} yields
+\begin{equation}\label{eq:periodlower}
+ \trdeg_{\Qbar}\Qbar(p)\geq1+r+3k.
+\end{equation}
+
+For clarity, write
+$\sigma_m(n)=\sum_{d\mid n,\,d>0}d^m$
+and let $E_2,E_4,E_6$ denote the normalized Eisenstein
+series of weights $2,4,6$, respectively, with $E_2$
+being quasimodular:
+\[
+ \begin{aligned}
+ E_2(q)&=1-24\sum_{n\geq1}\sigma_1(n)q^n,\\
+ E_4(q)&=1+240\sum_{n\geq1}\sigma_3(n)q^n,\\
+ E_6(q)&=1-504\sum_{n\geq1}\sigma_5(n)q^n.
+ \end{aligned}
+\]
+For the lattice $\Z+\Z\tau_i$, with
+$q_i=e^{\theta\tau_i}$, the classical formulas
+\cite[Section~1.1 and Section~1.2.2]{Diaz00} give
+\[
+ g_{2i}=\tfrac43\pi^4 E_4(q_i),\qquad
+ g_{3i}=\tfrac8{27}\pi^6 E_6(q_i),\qquad
+ \eta_{1i}=\tfrac13\pi^2 E_2(q_i).
+\]
+Thus every coordinate of $p$ is algebraic over the field
+generated by $\theta,L_1,\ldots,L_r$ and the Eisenstein triples:
+the only additional coordinates arise from finite level,
+algebraic frames and chart inverses.
+
+The Eisenstein and modular derivative triples generate the
+same field over $\Q$ at each of the arguments under
+consideration; see also
+\cite[Section~1]{Nesterenko} and
+\cite[Section~1.2.4]{Diaz00}.
+For completeness, we recall the relevant rational
+identities.
+
+Ramanujan's differential identities
+\cite[Section~7, equation~(30)]{Ramanujan} are
+\[
+ DE_2=\tfrac{E_2^2-E_4}{12},\qquad
+ DE_4=\tfrac{E_2E_4-E_6}{3},\qquad
+ DE_6=\tfrac{E_2E_6-E_4^2}{2}.
+\]
+They give
+\[
+ J=\frac{1728E_4^3}{E_4^3-E_6^2},
+ \qquad
+ R=-\frac{DJ}{J}=\frac{E_6}{E_4}.
+\]
+Since $J(q_i)$ is transcendental by \cite{BDGP},
+none of the relevant values $J,E_4,E_6,R,1-1728/J$
+vanishes.
+Consequently
+\[
+ E_4=\frac{R^2}{1-1728/J},\qquad
+ E_6=RE_4,\qquad
+ DR=\frac{E_2R}{6}-\frac{E_4}{2}+\frac{R^2}{3}.
+\]
+These express $E_2,E_4,E_6$ rationally in $J,DJ,D^2J$;
+the converse follows from the same differential identities.
+
+Combining this with \eqref{eq:periodlower}, the field generated
+by the tuple in the proposition has transcendence degree at
+least $1+r+3k$.
+Since this is the number of its entries, the proof is complete.
+\end{proof}
+
+
+\section{Modular equations and the classification of relations}
+\label{sec:relations}
+
+The next lemma uses only classical modular function theory
+and the Mahler--Manin theorem.
+
+\begin{lemma}\label{lem:transfer}
+Let $q,q'$ be multiplicatively dependent algebraic arguments.
+There is an integer $s\geq1$ such that
+$\Phi_s(J(q),J(q'))=0$ and
+\[
+ \Q(\mathcal J(q),\mathcal J(q'))
+ =\Q(\mathcal J(q),J(q')).
+\]
+In particular the field on the left is finite over
+$\Q(\mathcal J(q))$, of degree at most $\deg_Y\Phi_s$.
+\end{lemma}
+
+\begin{proof}
+Write $q=e^{\theta\tau}$ and $q'=e^{\theta\tau'}$
+with $\tau,\tau'\in\HH$.
+Multiplicative dependence gives
+\[
+ \tau'=\lambda\tau+\mu
+\]
+with $\lambda\in\Q_{>0}$ and $\mu\in\Q$.
+Represent the affine transformation by a primitive integral
+matrix of positive determinant $s$.
+Its Smith invariants are $1,s$, so it represents a cyclic
+isogeny of degree $s$.
+The classical theory of modular equations and cyclic
+isogenies
+\cite[Chapter~V, Sections~1--3]{Lang}
+gives the functional identity
+\begin{equation}\label{eq:modular}
+ \Phi_s(j(w),j(\lambda w+\mu))=0
+ \qquad(w\in\HH).
+\end{equation}
+
+Put $x_m=D^mJ(q)$ and $y_m=D^mJ(q')$ for $0\leq m\leq2$,
+and $H=\Phi_s$.
+The polynomial $H(X,Y)$ is irreducible in $\Q(X)[Y]$
+by \cite[Chapter~V, Section~2, Theorem~3]{Lang}.
+Since $x_0$ is transcendental by \cite{BDGP},
+the field isomorphism $\Q(X)\simeq\Q(x_0)$ induced by
+$X\mapsto x_0$ preserves this irreducibility.
+Characteristic zero implies
+\[
+ H_Y(x_0,y_0)\neq0.
+\]
+
+Apply $\theta^{-1}d/dw$ to \eqref{eq:modular} once and twice
+at $w=\tau$.
+We obtain
+\begin{align}
+ H_Xx_1+\lambda H_Yy_1
+ &=0,\label{eq:first}\\
+ H_Xx_2+\lambda^2H_Yy_2+H_{XX}x_1^2
+ +2\lambda H_{XY}x_1y_1+\lambda^2H_{YY}y_1^2
+ &=0,\label{eq:second}
+\end{align}
+where the partial derivatives are evaluated at $(x_0,y_0)$.
+Since $\lambda H_Y(x_0,y_0)\neq0$, these equations
+determine $y_1$ and then $y_2$ in
+$\Q(x_0,x_1,x_2,y_0)$.
+The field equality follows, and the degree bound follows
+from $H(x_0,y_0)=0$.
+\end{proof}
+
+We now prove Theorem~\ref{thm:main}.
+
+\begin{proof}
+The representatives $q_h$, $h\in I$, are pairwise
+multiplicatively independent.
+Proposition~\ref{prop:independence} applies with the chosen
+logarithmic basis, since every basis element is a logarithm
+of a nonzero algebraic number: exponentiating a rational
+linear combination of the original logarithms gives a root
+of an algebraic number.
+It gives the asserted independence of $v$.
+
+Put
+\[
+ K_I=\Qbar(\mathcal J(q_h):h\in I).
+\]
+For every omitted index choose its representative and apply
+Lemma~\ref{lem:transfer}.
+This shows, without using the comparison theorem, that
+\begin{equation}\label{eq:extension}
+ K=K_I(J(q_i):i\notin I),\qquad [K:K_I]<\infty.
+\end{equation}
+
+The transcendence degrees of $K$ and $FK$ therefore agree
+with those of $K_I$ and $FK_I$, respectively.
+Independence of $v$ gives $3k$ and $1+r+3k$ for the latter
+two fields.
+Finally $\trdeg_{\Qbar}F=1+r$, and additivity of transcendence
+degree gives
+\[
+ \trdeg_F FK=3k.
+\]
+\end{proof}
+
+We next prove Corollary~\ref{cor:bertrand}.
+
+\begin{proof}
+If no two arguments are multiplicatively dependent, all of
+them are representatives, and Theorem~\ref{thm:main} gives
+Conjecture~\ref{conj:derivatives}.
+
+For Conjecture~\ref{conj:values}, independence for two
+arguments forces $q_1,q_2$ to be multiplicatively dependent.
+By Lemma~\ref{lem:transfer},
+\[
+ \Phi_s(J(q_1),J(q_2))=0
+\]
+for some $s$.
+The first coordinate is transcendental by \cite{BDGP}.
+The ideal of relations over $\Q$ of the pair is therefore
+a height-one prime ideal of $\Q[X,Y]$: its quotient has
+transcendence degree one.
+As $\Q[X,Y]$ is a unique factorization domain, this ideal
+is generated by the irreducible polynomial $\Phi_s$.
+Any irreducible polynomial in the ideal is a nonzero rational
+multiple of $\Phi_s$.
+\end{proof}
+
+The main theorem also describes how the algebraic relations
+for a finite list separate according to its multiplicative
+dependence classes.
+
+\begin{corollary}\label{cor:ideal}
+Under the hypothesis of Theorem~\ref{thm:main}, let
+$C_1,\ldots,C_k$ be the classes of indices.
+For each $\nu$ let $\mathfrak a_\nu$ be the ideal over $\Qbar$
+of polynomial relations of
+\[
+ (\mathcal J(q_i):i\in C_\nu).
+\]
+In the ring
+\[
+ R=\Qbar[T_0,\ldots,T_r,
+ X_{i,m}:1\leq i\leq n,\ 0\leq m\leq2],
+\]
+the ideal of polynomial relations of the tuple
+\[
+ (\theta,L_1,\ldots,L_r,\mathcal J(q_i):1\leq i\leq n)
+\]
+is $\sum_{\nu=1}^k\mathfrak a_\nu R$.
+\end{corollary}
+
+\begin{proof}
+Let $V_\nu$ be the Zariski locus over $\Qbar$ of the subtuple
+for $C_\nu$.
+It is irreducible of dimension three by
+Theorem~\ref{thm:main} and \eqref{eq:extension}.
+The Zariski locus of the full tuple lies in
+\[
+ \A^{r+1}\times\prod_{\nu=1}^k V_\nu.
+\]
+This product is irreducible over the algebraically closed
+field $\Qbar$ and has dimension $1+r+3k$.
+The full locus has the same dimension by
+Theorem~\ref{thm:main}, so the inclusion is equality.
+The ideal of the product is the sum of the extended ideals.
+\end{proof}
+
+\begin{remark}
+Within a class, fix a representative $h$ and let $A$ be the
+$\Qbar$-algebra generated by the zeroth-order values $J(q_i)$
+in that class.
+Its fraction field is finite over $\Qbar(J(q_h))$ by
+Lemma~\ref{lem:transfer}.
+The two representative derivatives are algebraically
+independent over this fraction field by
+Theorem~\ref{thm:main}.
+
+For each nonrepresentative index use its modular polynomial
+$H_i$ and rational slope $\lambda_i$ as in the lemma.
+Localize $A$ at the product of the nonzero values
+\[
+ H_{i,Y}(J(q_h),J(q_i)).
+\]
+Equations~\eqref{eq:first} and~\eqref{eq:second}
+then eliminate all other derivative coordinates.
+Consequently the localized full class algebra is a polynomial
+algebra in the two representative derivatives over the
+localized zeroth-order algebra.
+
+This does not assert that the pairwise modular equations
+generate the entire zeroth-order ideal: the intersection
+of modular correspondences can have several components.
+\end{remark}
+
+
+\section{A quantitative estimate}
+\label{sec:quantitative}
+
+We retain the notation and assumptions of
+Theorem~\ref{thm:main}.
+Put $N=1+r+3k$.
+For a polynomial
+\[
+ P=\sum_{\boldsymbol m}a_{\boldsymbol m}
+ X^{\boldsymbol m}
+ \in\Qbar[X_1,\ldots,X_N],
+\]
+write
+\[
+ d(P)=[\Q(a_{\boldsymbol m}:\boldsymbol m):\Q]
+\]
+for the degree of the field generated by its coefficients,
+and write
+\[
+ h_{\mathrm{aff}}(P)
+ =h([1:(a_{\boldsymbol m})_{\boldsymbol m}])
+\]
+for its absolute affine logarithmic coefficient height,
+where $h$ denotes the absolute logarithmic Weil height.
+
+\begin{proposition}\label{prop:quantitative}
+Under the hypothesis of Theorem~\ref{thm:main}, there is
+a constant $C>0$, depending on $v$, such that for every
+real $T\geq2$ and every nonzero polynomial
+$P\in\Qbar[X_1,\ldots,X_N]$ satisfying
+\[
+ \max\{\deg P,d(P),h_{\mathrm{aff}}(P)\}\leq T,
+\]
+one has
+\[
+ |P(v)|>\exp(-T^C).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the comparison point of Proposition~\ref{prop:independence}
+for the representatives.
+In the algebraic base and de Rham frame coordinates,
+the entries of $v$ are rational functions regular at that point:
+the Eisenstein values are recovered from $g_2,g_3,\eta_1$
+and the Tate entry, and Ramanujan's identities express the
+modular derivative triples in them.
+The logarithms are Kummer entries.
+
+Include $v$ as auxiliary coordinates of the comparison graph,
+imposing the equations equating these coordinates to those
+rational functions, after clearing denominators nonzero at
+the point.
+Together with \eqref{eq:periodconstraints}, these equations
+isolate the augmented point locally.
+By Lemma~\ref{lem:isolation} this point has gap at every
+infinite scale with precision $g=1$.
+
+Suppose the stated estimate fails.
+For each positive integer $j$ choose $T_j\geq2$ and a nonzero
+polynomial $P_j$ satisfying the complexity bounds and
+\[
+ 0<|P_j(v)|\leq\exp(-T_j^{2j});
+\]
+the strict positivity follows from Theorem~\ref{thm:main}.
+
+In an ultrapower along a nonprincipal ultrafilter on the
+positive integers, set
+\[
+ u=[T_j^j]\qquad\text{and}\qquad P=[P_j].
+\]
+The scale $u$ is infinite, and $P$ is low: its degree,
+coefficient field degree and height are at most
+$[T_j]=u^{o(1)}$.
+The number of coefficients is also low since the number of
+variables is fixed.
+Its value at the fixed auxiliary tuple is negligible, since
+\[
+ |P(v)|\leq\exp(-u^2).
+\]
+Gap forces $P(v)=0$, contradicting the strict positivity by
+transfer.
+\end{proof}
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BDGP}
+K.~Barr\'e-Sirieix, G.~Diaz, F.~Gramain and G.~Philibert,
+Une preuve de la conjecture de Mahler--Manin,
+\emph{Invent. Math.} \textbf{124} (1996), 1--9.
+
+\bibitem{Bertolin}
+C.~Bertolin,
+P\'eriodes de $1$-motifs et transcendance,
+\emph{J. Number Theory} \textbf{97} (2002), 204--221.
+
+\bibitem{Bertrand76}
+D.~Bertrand,
+S\'eries d'Eisenstein et transcendance,
+\emph{Bull. Soc. Math. France} \textbf{104} (1976),
+309--321.
+
+\bibitem{Bertrand78}
+D.~Bertrand,
+Fonctions modulaires, courbes de Tate et ind\'ependance
+alg\'ebrique,
+\emph{S\'eminaire Delange--Pisot--Poitou.
+Th\'eorie des nombres} \textbf{19}
+(1977--1978), no.~2, exp.~36, 1--11.
+
+\bibitem{Bertrand97}
+D.~Bertrand,
+Theta functions and transcendence,
+\emph{Ramanujan J.} \textbf{1} (1997), 339--350.
+
+\bibitem{Diaz97}
+G.~Diaz,
+La conjecture des quatre exponentielles et les conjectures
+de D. Bertrand sur la fonction modulaire,
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{9}
+(1997), 229--245.
+
+\bibitem{Diaz00}
+G.~Diaz,
+Transcendance et ind\'ependance alg\'ebrique:
+liens entre les points de vue elliptique et modulaire,
+\emph{Ramanujan J.} \textbf{4} (2000), 157--199.
+
+\bibitem{Imai}
+H.~Imai,
+On the Hodge groups of some abelian varieties,
+\emph{Kodai Math. Sem. Rep.} \textbf{27} (1976),
+367--372.
+
+\bibitem{Jossen}
+P.~Jossen,
+On the Mumford--Tate conjecture for $1$-motives,
+\emph{Invent. Math.} \textbf{195} (2014), 393--439.
+
+\bibitem{Lang}
+S.~Lang,
+\emph{Elliptic Functions},
+2nd ed., Graduate Texts in Mathematics, vol.~112,
+Springer-Verlag, New York, 1987.
+
+\bibitem{Nesterenko}
+Yu.~V.~Nesterenko,
+Modular functions and transcendence questions,
+\emph{Sb. Math.} \textbf{187} (1996), 1319--1348.
+
+\bibitem{NP}
+Yu.~V.~Nesterenko and P.~Philippon (eds.),
+\emph{Introduction to Algebraic Independence Theory},
+Lecture Notes in Mathematics, vol.~1752,
+Springer-Verlag, Berlin, 2001.
+
+\bibitem{OpenAI}
+OpenAI,
+Effective Zilber--Pink for mixed Shimura varieties,
+preprint, 11 December 2026 edition,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}
+{fixed manuscript version}.
+
+\bibitem{Ramanujan}
+S.~Ramanujan,
+On certain arithmetical functions,
+\emph{Trans. Cambridge Philos. Soc.} \textbf{22}
+(1916), 159--184.
+
+\bibitem{Waldschmidt97}
+M.~Waldschmidt,
+Sur la nature arithm\'etique des valeurs de fonctions
+modulaires,
+S\'eminaire Bourbaki, Exp.~824,
+\emph{Ast\'erisque} \textbf{245} (1997), 105--140.
+
+\bibitem{Waldschmidt04}
+M.~Waldschmidt,
+Open Diophantine problems,
+\emph{Mosc. Math. J.} \textbf{4} (2004), 245--305.
+
+\end{thebibliography}
+
+\end{document}
